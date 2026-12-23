@@ -1,0 +1,4 @@
+* text=auto eol=lf
+README.TXT -text
+licenses/OPENWATCOM.TXT -text
+assets/IBXTM.ICO binary

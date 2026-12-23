@@ -1,0 +1,10 @@
+{
+  "purpose": "Reference fingerprints for this public rebuild; toolchain obtained separately from upstream. Different toolchains may change output.",
+  "upstream": "https://github.com/open-watcom/open-watcom-v2",
+  "sha256": {
+    "binl64/wcc386": "5c70718d2a5da14e2cd1bd8771279ce2b629cd4761e9433a5c40f8c9c7f9cce7",
+    "binl64/wlink": "2628fcdf4d7b8e56e9672191f74e88f7aa354422580ff58fc392d9eb705224b0",
+    "binl64/wrc": "28b9e059fa2c8f22b9c022f2018c7ef81b2db916f48e4274320f944de19c1556",
+    "lib386/nt/clib3r.lib": "6f630556e853b4d81a87d68f8d73e7f7dff50b9a8a49c422c48587f35a11ea36"
+  }
+}

@@ -1,0 +1,48 @@
+iBX Task Manager 0.5.0 Preview — licencje i pochodzenie
+
+Autorzy projektu: GrzesioMPC & ChatGPT/Codex.
+Copyright (c) 2026 GrzesioMPC.
+
+MIT obejmuje własny kod i materiały projektu tylko w zakresie praw GrzesioMPC.
+Nie zmienia licencji cudzych komponentów. Pełny oryginalny tekst MIT znajduje
+się poniżej. Podpis autorów projektu i podmiot udzielający licencji są odrębne.
+
+Program zawiera niemodyfikowane składniki biblioteki runtime clib3r Open Watcom.
+Obowiązuje dla nich Sybase Open Watcom Public License version 1.0, a nie MIT.
+Oryginalne informacje copyright z rzeczywiście użytych źródeł:
+
+Copyright (c) 2002-2025 The Open Watcom Contributors. All Rights Reserved.
+Copyright (c) 2025      The Open Watcom Contributors. All Rights Reserved.
+Portions Copyright (c) 1983-2002 Sybase, Inc. All Rights Reserved.
+
+Kod źródłowy składników Open Watcom jest dostępny na warunkach tej licencji.
+Wersja runtime: Open Watcom 2.0 beta, moduły snapshotu z 19.12.2026.
+Rewizja źródeł ustalona w analizie pochodzenia:
+ca0afcc5daf04a89941ec9ceaaf3eff631f88d7b
+Źródła i materiały budowy tej rewizji:
+https://github.com/open-watcom/open-watcom-v2/tree/ca0afcc5daf04a89941ec9ceaaf3eff631f88d7b
+Archiwum pełnego drzewa źródeł:
+https://github.com/open-watcom/open-watcom-v2/archive/ca0afcc5daf04a89941ec9ceaaf3eff631f88d7b.tar.gz
+
+Można pobrać archiwum powyżej albo sklonować repozytorium i wykonać
+git checkout --detach ca0afcc5daf04a89941ec9ceaaf3eff631f88d7b
+Runtime: bld/clib; zależności i budowanie: bld, build, ci oraz pliki główne
+repozytorium. Tabela modułów, warunki budowy i dowody powiązania snapshotu
+z rewizją są opisane w RUNTIME_PROVENANCE.md publicznych źródeł.
+
+Każde użycie, odtworzenie, modyfikacja lub dystrybucja Covered Code oznacza
+przyjęcie licencji Open Watcom. Jeżeli nie akceptujesz wszystkich jej warunków,
+nie używaj Covered Code w żaden sposób. Pełny oryginalny tekst, w tym
+zastrzeżenia i ograniczenia odpowiedzialności, znajduje się poniżej.
+MIT dotyczy wyłącznie własnej części projektu; składniki Open Watcom są
+udostępniane na ich oryginalnych warunkach, nie na odmiennych warunkach MIT.
+Nie oferujemy dodatkowej gwarancji w imieniu Sybase lub współtwórców.
+
+Ikona monitora CRT jest własnym zasobem projektu uzyskanym z grafiki
+wygenerowanej dla niego bez obrazu referencyjnego. Jest objęta MIT w zakresie
+praw operatora, bez deklaracji wyłącznych praw do grafiki generowanej.
+Nie dołączono bibliotek Microsoftu, NVIDIA, sterowników ani całego toolchainu.
+Projekt niezależny, bez powiązania lub rekomendacji wymienionych producentów.
+
+To okno i pełne teksty licencji są częścią EXE. Do ich czytania nie jest
+potrzebny internet ani pliki obok programu. Program nie otwiera przeglądarki.

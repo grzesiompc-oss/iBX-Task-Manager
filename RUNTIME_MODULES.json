@@ -1,0 +1,161 @@
+{
+  "revision": "ca0afcc5daf04a89941ec9ceaaf3eff631f88d7b",
+  "runtime_tree": "e5740d9ec56f6c8b8be662e9090bc3f8c24acd48",
+  "runtime": "Open Watcom 2.0 beta, 2026-12-19 snapshot; Win32 x86 clib3r",
+  "source_url": "https://github.com/open-watcom/open-watcom-v2/tree/ca0afcc5daf04a89941ec9ceaaf3eff631f88d7b",
+  "method": "Pinned source blobs verified; snapshot/runtime matched locally, OMF timestamps and upstream CI/build metadata correlated; runtime tree unchanged across all verified December 19 revisions. Code/data/symbol/relocation records compared, excluding only OMF filename/dependency/time metadata.",
+  "modules": {
+    "__stos": {
+      "source": "bld/clib/cgsupp/a/__stos.asm",
+      "git_blob_sha1": "b6478b0cb791f4c7ceb4314c0c963136d1a35251",
+      "source_sha256": "a8f8bbccdbd3e92b47b67a729939e36bc551cb5d33e5cf95e0aa9d703ff7284f",
+      "omf_semantic_sha256": "6474032e2c2f31663f8b06d35664b9bd32847bac692cd607cea5d9ed44520ab9",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:23:37+00:00"
+    },
+    "_strcmp": {
+      "source": "bld/clib/string/a/cmp386.asm",
+      "git_blob_sha1": "555724c5859aba4e2ee5e0f135363aa5bf590799",
+      "source_sha256": "807175af96a9e0af8780a65acd92f1ca3928451371cd4e906f297271d00bc54d",
+      "omf_semantic_sha256": "863387d918aff3bdea5ab0d305c8a8fa97a7f84a84044518a558b0d61c76eefd",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:26:31+00:00"
+    },
+    "bits.c": {
+      "source": "bld/clib/string/c/bits.c",
+      "git_blob_sha1": "0a14807576d544423f3e04167ba8738528697b60",
+      "source_sha256": "2529eceaf6f6f4b11c0d4740ca986405d9c0edcd061dd0f9de13320f5ebf0348",
+      "omf_semantic_sha256": "648baea9820cf57ed66c3615af3ae8512817270d21a1ad97c0485da6d0799fb8",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:26:31+00:00"
+    },
+    "i8d": {
+      "source": "bld/clib/cgsupp/a/i8d.asm",
+      "git_blob_sha1": "597b4c0a520761c514aea8faa23877c05fddcf71",
+      "source_sha256": "b456dd31863f7a6a88ad3c9b689c0dbea1883072037b6c889f3f6346cda7dc20",
+      "omf_semantic_sha256": "74d55afdbf165ac7b625d1de75f3daec5fbc81feac1e0bc10fee060a3e38df62",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:23:38+00:00"
+    },
+    "i8m": {
+      "source": "bld/clib/cgsupp/a/i8m386.asm",
+      "git_blob_sha1": "e8aa81223abf2132f4f118cafe4aa96a57f1f51d",
+      "source_sha256": "2b33f4e22b25d201604ef36b3d731fa6f2bcc4a8d0e266fd2f02c5fb9a75c3eb",
+      "omf_semantic_sha256": "858d0822b54a4b1a43e20f7a9414123bc21713548852165539d546cb6f2a02df",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:23:38+00:00"
+    },
+    "i8s": {
+      "source": "bld/clib/cgsupp/a/i8rs386.asm",
+      "git_blob_sha1": "303ad84fd87ca332a096669fe55e5166d130e5f2",
+      "source_sha256": "8a4c5e2376ae6b90a63fbb319c495552d7cfd64417014ed471ceaa9de6482ac9",
+      "omf_semantic_sha256": "4b558e1927b251bdca1de94973e8c9d9659536956da070340ff6f965a0741a9b",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:23:38+00:00"
+    },
+    "memchr.c": {
+      "source": "bld/clib/memory/c/memchr.c",
+      "git_blob_sha1": "6e1eef3267c8acea8a0bcf86b450353473e6084e",
+      "source_sha256": "428236248389a19131cf442f71039eef2f92a5cc5319f6b4734f6a69641d7d1e",
+      "omf_semantic_sha256": "2b1b1c049297f7e5b85f56b1e06caeb5e863da7580fe0a1c8335f8b331e7e7b1",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:25:14+00:00"
+    },
+    "memcmp.c": {
+      "source": "bld/clib/memory/c/memcmp.c",
+      "git_blob_sha1": "daaa61aee5ddaf7a13e5d4685d4cb50bf24d4ac6",
+      "source_sha256": "bc759cd1c8494c6e8b6e896221f4b047da7e87787daceabaebbdde075d72ba03",
+      "omf_semantic_sha256": "f2de28941359105c4cc054d8a723a4453d15e286b423e29791bca24db9afbdc8",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:25:14+00:00"
+    },
+    "memcpy.c": {
+      "source": "bld/clib/memory/c/memcpy.c",
+      "git_blob_sha1": "93bd4c21857015b7c18981551ab85328a901353e",
+      "source_sha256": "df297501e590b1a0fe14dc7b805392a0bf6d6d15b914490fc81d9d84caf08e7b",
+      "omf_semantic_sha256": "0b12af97c327cf54b347ae6da1d8c79ff249d9d44be7962b86d63652ab51786a",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:25:14+00:00"
+    },
+    "memmove.c": {
+      "source": "bld/clib/memory/c/memmove.c",
+      "git_blob_sha1": "a768b6e86f49ac1ce725435efa10efa349296e99",
+      "source_sha256": "77a7ea7bf2f4b8caab0c69b1e30724d4bc4291e9e2eab2ceb6c20fe8d858e811",
+      "omf_semantic_sha256": "9d021fd7d41fcf18acab30879317b757bcb7c3a931d6cae7b250d220705ebbcf",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:25:14+00:00"
+    },
+    "memset.c": {
+      "source": "bld/clib/memory/c/memset.c",
+      "git_blob_sha1": "6ec595f7b101602e9a64d107e45c222efd93e88c",
+      "source_sha256": "dff2fe8c412bffd16f0b5bfa78737d15de3741e3793ba9a90c89cfadbefb8ec0",
+      "omf_semantic_sha256": "28a2217e96a37e873dde8c9610fd5db91cee18a02eadfbe179d23855dd1aeb6d",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:25:14+00:00"
+    },
+    "seh": {
+      "source": "bld/clib/startup/a/seh386.asm",
+      "git_blob_sha1": "b406e191ef4c6110af2ed9b81a4b08be8431e5c3",
+      "source_sha256": "72e5a5a9199f9efcdee3071a8063b2eabebadad4ddae48ef5fc58d8b2ac3c73c",
+      "omf_semantic_sha256": "9f7a170d5f1a3ed3e1e93d1f8ba67a99382420489ab1f7bde1b6dbe451869110",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:25:47+00:00"
+    },
+    "setbits.c": {
+      "source": "bld/clib/string/c/setbits.c",
+      "git_blob_sha1": "73952c1a526a9b4b81cdf392dce070d40a72adbb",
+      "source_sha256": "a8135d0b7a236e90c5c58eb27243b529ddebabedf2e1d91c3133b82c13710fea",
+      "omf_semantic_sha256": "2c5cd53a36e3a485ea0ded0cb4800e192d37f73b1ada71d4d10f05edfa6b0247",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:26:31+00:00"
+    },
+    "strchr.c": {
+      "source": "bld/clib/string/c/strchr.c",
+      "git_blob_sha1": "14f4aafbaaf229e478d6a37f198cf2b6f5e6fae2",
+      "source_sha256": "25f1eb880e7c72237e262f3be2a989030ec80c253ac1857d58e15a8b69ef98e6",
+      "omf_semantic_sha256": "3ead5bc3693c69337bd31504bba2539aa524aa2548ff602db8f2813572dd4066",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:26:31+00:00"
+    },
+    "strlen.c": {
+      "source": "bld/clib/string/c/strlen.c",
+      "git_blob_sha1": "1fccf25d0e77112df0b9cc65a6af5d6f6e295741",
+      "source_sha256": "fa31de6e637cd1a394969a6e9f0988d3bc3a10402e3227f5fec2d80d9be05d9e",
+      "omf_semantic_sha256": "db1b753899a650318dc15b50c93175fecfd2bccab643f611c02257d6dcd35749",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:26:31+00:00"
+    },
+    "strncmp.c": {
+      "source": "bld/clib/string/c/strncmp.c",
+      "git_blob_sha1": "1878dcbce415cfa00d5801230afa679c78b58e04",
+      "source_sha256": "61edaf0fb4d6a3beace5906ef60cc5005f70c7e05f01f4bb4f56a829d557b6e3",
+      "omf_semantic_sha256": "3c2a3e570a11d14311ee33583620f700cddcc181308c5f564fd949497a9a9068",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:26:31+00:00"
+    },
+    "strpbrk.c": {
+      "source": "bld/clib/string/c/strpbrk.c",
+      "git_blob_sha1": "6906608b3d50e3e699240aaf43d11219f0fb24d2",
+      "source_sha256": "951f4f9d4e74423c8f4552c6a4d80b528e626ba0c30bce89ca77c9348ed85f33",
+      "omf_semantic_sha256": "55675c3d1b73f0c5d9ad74d3c63fa0d52058fd76625d05a980babe7c79a625d8",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:26:31+00:00"
+    },
+    "strrchr.c": {
+      "source": "bld/clib/string/c/strrchr.c",
+      "git_blob_sha1": "a0c66be1d8e09465b3e765f7c40f7dd1ac708e96",
+      "source_sha256": "2f966db6daf108abbda25f7a8be3aeedb7808fd6437a6ec8c39c093f8d282049",
+      "omf_semantic_sha256": "f05f7e02c1559736d079667d376ab940cc9f81aeea51d7b184b6e54d29e63549",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:26:31+00:00"
+    },
+    "strstr.c": {
+      "source": "bld/clib/string/c/strstr.c",
+      "git_blob_sha1": "31cf19f87308e80981ab7d2f52931e1f3436a835",
+      "source_sha256": "f57aabff1a3c0d3f06d7f9b65efc09e4c3d656a457733c2e9c756a66efe09caa",
+      "omf_semantic_sha256": "f9497149eb029ca8a4ae5578113d02c05090b48ad1d82813c6ab6c9dbd0f5997",
+      "license": "Sybase Open Watcom Public License version 1.0",
+      "object_timestamp_utc": "2026-12-19T18:26:31+00:00"
+    }
+  }
+}

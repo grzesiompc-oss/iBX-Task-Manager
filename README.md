@@ -1,16 +1,16 @@
 # iBX Task Manager v0.5.0 Preview
 
-Lekkie, natywne narzędzie do zarządzania zadaniami i monitorowania zasobów
-Windows 9x, ze szczególnym uwzględnieniem Windows ME oraz Intel i440BX.
+Lekkie, natywne narzędzie do zarządzania zadaniami i monitorowania zasobów, zwany jako Menadżer zadań.
+Wsparcie dla Windows 9x, ze szczególnym uwzględnieniem Windows ME oraz Intel i440BX.
 Autorzy: **GrzesioMPC & ChatGPT/Codex**. Rok wydania: 2026.
 [English](README_EN.md).
 
 ## Funkcje Release
 
 - Lista aplikacji, przełączanie i zamykanie okien; przejście do procesu właściciela.
-- Lista procesów, informacje o obrazie EXE i zakończenie po potwierdzeniu,
+- Lista procesów, informacje o pliku EXE i zakończenie po potwierdzeniu,
   weryfikacji tożsamości oraz sprawdzeniu ochrony procesów krytycznych.
-- Nowe zadanie (Ctrl+N), cztery panele CPU/RAM/zasobów/SWAP i historia próbek.
+- Nowe zadanie (Ctrl+N), cztery panele CPU/RAM/zasoby/SWAP i historia próbek.
 - Minimalny potwierdzony czas pracy Windows; zasoby SYSTEM, USER i GDI.
 - Przegląd Autostartu; jawne zarządzanie wyłącznie własnym wpisem HKCU Run.
 - CPUID, cechy CPU, rozpoznane deskryptory cache i systemowe zapisy PCI/PnP.

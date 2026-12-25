@@ -83,3 +83,9 @@ Publikacji dokonuje operator. Tag: `v0.5.0`, nazwa **iBX Task Manager v0.5.0 Pre
 oznaczenie **Pre-release**. [Dokładna lista plików](PUBLISHING.md).
 Wzmianki o funkcjach Developer w „Obsługa i ograniczenia” pozostawiono
 decyzją operatora do korekty w Stage 9. Nie włączają one tych funkcji w Release.
+
+## Zrzut ekranu / Screenshot
+
+iBX Task Manager v0.5.0 Preview — Windows ME, Intel i440BX.
+
+![iBX Task Manager](Obraz%20rzeczywisty.bmp)

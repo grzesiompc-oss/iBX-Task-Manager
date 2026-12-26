@@ -4,7 +4,7 @@
   pozostają niezweryfikowane. Cele <=1 pp CPU i <=2 MiB prywatnej pamięci nie
   są pomiarami. File size / SizeOfImage do not establish private RAM.
 - ME nie ustanawia pełnego pokrycia Win98/SE, języków, DPI i motywów.
-  Windows 7 is unsupported. N/D means missing/untrusted data, not zero.
+  Windows XP/Vista/7 is unsupported. N/D means missing/untrusted data, not zero.
 - CPUUsage jest globalnym licznikiem Windows, bez korekty spoczynku;
   SYSTEM/USER/GDI również są globalne. CPU/RAM procesów pozostają N/D.
 - TSC tylko na żądanie, CPUID/SEH/GetTickCount, 4000–10000 ms. Krok 1 MHz

@@ -23,10 +23,11 @@ for this session; restart returns N/D. GPU data comes from the active adapter
 through Windows API. Unconfirmed data stays N/D; GPU/VRAM clocks, temperature
 and benchmarking are unavailable. GPU functionality has not been expanded.
 
-Long-duration tests, CPU/RAM overhead and resource trends remain unverified.
+Comparative tests on real Windows ME / Intel i440BX hardware did not show a clear performance loss; CPU overhead was not quantified. A short start/exit test showed a change in global physical RAM usage of about 0.5 MiB. This is not a measurement of private process memory or a guarantee for other configurations.
+Extended stability and resource-trend validation remain open.
 Global CPU/resource counters are not per-process measurements; file/image
 size is not private RAM. Full Windows 98/98 SE coverage is not established;
-Windows Xp/Vista/7 is unsupported. See [limitations](KNOWN_LIMITATIONS.md).
+Windows XP/Vista/7 is unsupported. See [limitations](KNOWN_LIMITATIONS.md).
 
 This is the public Release-only source tree, with no private reports or
 private implementation. Its Release preprocessing tokens match the accepted

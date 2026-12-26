@@ -12,7 +12,8 @@ nie kompiluj go ponownie na potrzeby tej publikacji. Niczego nie opublikowano au
 3. Tag **v0.6.1**, nazwa **iBX Task Manager v0.6.1 Preview**, **Pre-release**.
    Repozytorium: https://github.com/grzesiompc-oss/iBX-Task-Manager
 4. Zachowaj istniejący tag/Release/archiwa v0.5.0. Opisz zatwierdzony odbiór
-   funkcjonalny oraz nadal niezweryfikowane długie próby i narzut CPU/RAM.
+   funkcjonalny oraz zakres obserwacji i ograniczeń z [RELEASE_STATUS.md](RELEASE_STATUS.md).
+   Aktualizacja dokumentacji Stage 9.2 nie zastępuje istniejących archiwów.
 
 Nie kopiuj prywatnego projektu, raportów, audytów, Developer, map/surowych EXE,
 toolchainu lub historii releases. PUBLIC_SHA256SUMS jest pełnym lokalnym

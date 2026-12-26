@@ -115,5 +115,5 @@ Kontrola ich kodu/danych/symboli/relokacji i listy linkera została wykonana
 podczas zaakceptowanej budowy v0.6.1. Covered Code i oryginalnych licencji
 nie zmieniano. Mechanizm pominięcia zer BSS nie zmienia runtime lub obrazu
 sekcji w pamięci. Przy pakowaniu do publikacji nie wykonywano nowej kompilacji.
-Operator zamknął Stage 9/9.1 funkcjonalnie; długie próby i narzut CPU/RAM
-pozostają niezweryfikowane. [Status wydania](RELEASE_STATUS.md).
+Operator zamknął Stage 9/9.1 funkcjonalnie. Późniejsze obserwacje wydajności
+nie zmieniają pochodzenia runtime. [Status wydania](RELEASE_STATUS.md).

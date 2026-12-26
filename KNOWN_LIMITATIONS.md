@@ -1,8 +1,11 @@
 # Ograniczenia / Known limitations
 
-- Odbiór funkcjonalny v0.6.1 zatwierdzono; długotrwałe próby i narzut CPU/RAM
-  pozostają niezweryfikowane. Cele <=1 pp CPU i <=2 MiB prywatnej pamięci nie
-  są pomiarami. File size / SizeOfImage do not establish private RAM.
+- Odbiór funkcjonalny v0.6.1 zatwierdzono. Próby porównawcze na ME nie wykazały
+  jednoznacznego spadku wydajności; liczbowy narzut CPU pozostaje nieustalony.
+  Zaobserwowana zmiana globalnego RAM (~0,5 MiB) nie jest prywatną pamięcią
+  procesu. Dalsza walidacja długotrwała i trendów zasobów pozostaje otwarta.
+  File size / SizeOfImage do not establish private RAM.
+  [Zakres obserwacji / Scope](RELEASE_STATUS.md).
 - ME nie ustanawia pełnego pokrycia Win98/SE, języków, DPI i motywów.
   Windows XP/Vista/7 is unsupported. N/D means missing/untrusted data, not zero.
 - CPUUsage jest globalnym licznikiem Windows, bez korekty spoczynku;

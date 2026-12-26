@@ -89,5 +89,5 @@ Toolchain, symbole i prywatne raporty nie są dołączone.
 The supplied binary is the accepted executable, preserved unchanged. Source
 preprocessing equivalence is checked; this publication preparation did not
 compile/link a new application or claim a new clean ZIP rebuild. A separate
-rebuild does not inherit acceptance of the supplied file. Long-duration
-tests and CPU/RAM overhead remain unverified.
+rebuild does not inherit acceptance of the supplied file. For subsequent physical performance
+and global-RAM observations and their limits, see [RELEASE_STATUS.md](RELEASE_STATUS.md).

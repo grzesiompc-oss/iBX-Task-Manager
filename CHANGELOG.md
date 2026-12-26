@@ -8,7 +8,10 @@
   obu menu, z pauzą, widocznością, zakładkami, ustawieniami i aktywnym TSC.
 - Wspólny komunikat pauzy CPU/GPU i poprawny opis kroku prezentacji 1 MHz.
 - Funkcjonalny odbiór operatora: 21/21 PASS; Stage 9/9.1 zamknięte funkcjonalnie.
-  Długie próby i CPU/RAM nadal niezweryfikowane. EXE publikowany bez rekompilacji.
+  EXE publikowany bez rekompilacji.
+- Uzupełnienie dokumentacji (Stage 9.2): próby porównawcze wydajności i krótki
+  test globalnego RAM na ME; wnioski w [RELEASE_STATUS.md](RELEASE_STATUS.md).
+  Bez zmian EXE, tagu lub archiwów wydania.
 
 ## v0.6.0 — baza rozwoju, zastąpiona hotfixem przed publikacją Preview
 
@@ -26,5 +29,6 @@
 
 English: v0.6.1 fixes hardware/tray command collisions, unifies paused CPU/GPU
 messages and corrects the 1 MHz description. v0.6.0 introduced manual TSC/GPU,
-last-result retention and PE/UI optimizations. Functional approval does not
-establish measured CPU/RAM overhead or long-duration compatibility.
+last-result retention and PE/UI optimizations. Functional approval does not itself
+establish measured per-process CPU/RAM overhead or long-duration compatibility.
+Stage 9.2 adds documentation of subsequent limited physical observations.

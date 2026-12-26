@@ -13,8 +13,9 @@ oba wydania zachowują pełne licencje i zabezpieczenia.
 
 v0.6.1 zatwierdzono funkcjonalnie. Zachowany EXE nie został zmieniony lub
 ponownie skompilowany przy publikacji. Źródła Release porównano po
-preprocesorze; nie wykonano nowej budowy SOURCE.zip. Długie próby i narzut
-CPU/RAM nadal niezweryfikowane. Historyczne v0.5.0 pozostaje bez zmian.
+preprocesorze; nie wykonano nowej budowy SOURCE.zip. Późniejsze obserwacje
+wydajności i RAM: [RELEASE_STATUS.md](RELEASE_STATUS.md). Historyczne v0.5.0
+pozostaje bez zmian.
 
 English: 191 KiB smaller on disk; not a private-RAM claim. The approved EXE
 was preserved, with Release preprocessing equivalence checked and no new

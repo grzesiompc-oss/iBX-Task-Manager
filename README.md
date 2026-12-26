@@ -54,8 +54,11 @@ Zegary GPU/VRAM, temperatura i benchmark nie są zaimplementowane.
 
 CPUUsage i SYSTEM/USER/GDI są globalnymi licznikami Windows. RAM/CPU procesów
 są N/D. SWAP to liczniki VMM i limit konfiguracji, nie długość WIN386.SWP.
-**Długotrwałe próby i narzut CPU/RAM pozostają niezweryfikowane.** Mniejszy
-EXE nie dowodzi mniejszego prywatnego RAM. [Pełne ograniczenia](KNOWN_LIMITATIONS.md).
+### Wydajność i pamięć
+
+W porównawczych próbach na fizycznym Windows ME / Intel i440BX nie wykazano jednoznacznego spadku wydajności; nie wyznaczono liczbowego narzutu CPU. Krótki test uruchamiania i zamykania wykazał zmianę globalnego zajęcia RAM rzędu 0,5 MiB. Nie jest to pomiar prywatnej pamięci procesu ani gwarancja dla innych konfiguracji.
+Dalsza walidacja długotrwała pozostaje otwarta. Mniejszy EXE nie dowodzi
+mniejszego prywatnego RAM. [Pełne ograniczenia](KNOWN_LIMITATIONS.md).
 
 ## Źródła i licencje
 

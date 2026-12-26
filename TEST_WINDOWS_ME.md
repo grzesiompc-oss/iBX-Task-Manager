@@ -4,7 +4,10 @@ Odbiór funkcjonalny v0.6.1 jest zatwierdzony przez operatora (21/21 PASS).
 Nie jest to nowy warunek publikacji zaakceptowanego artefaktu. Zobacz
 [RELEASE_STATUS.md](RELEASE_STATUS.md). Surowe raporty pozostają prywatne.
 
-Dalsze długotrwałe próby i narzut CPU/RAM pozostają niezweryfikowane.
+Stage 9.2: wykonano próby porównawcze wydajności i krótką obserwację globalnego
+RAM na fizycznym ME. Wnioski i ograniczenia: [RELEASE_STATUS.md](RELEASE_STATUS.md).
+Dalsza walidacja długotrwała oraz bezpośrednie pomiary CPU/RAM procesu pozostają
+otwarte. Poniższe czynności opisują rozszerzony protokół, nie warunek wydania.
 Powtarzaj porównania w tych samych warunkach, z tym samym niezależnym
 zweryfikowanym monitorem: system bez iBX, aktywne okno, Tray 1000/2000/5000/
 10000 ms i Wstrzymaj. Co najmniej 3 min rozgrzewki, 10 min obserwacji,
@@ -23,6 +26,7 @@ identyfikacji, PASS/FAIL/NIE TESTOWANO; nie kończ krytycznych procesów.
 Nie zmieniaj BIOS/sterowników/sprzętu do samej kontroli. Win98/SE oceniaj
 oddzielnie, gdy dostępne; nie przenoś pełnej zgodności z ME.
 
-English: functional acceptance is complete; long-duration and overhead
-validation remains open. Missing reliable metrics stay N/D. This protocol
+English: functional acceptance is complete; comparative performance and
+short global-RAM checks have been performed. Extended stability and direct
+per-process overhead validation remain open. Missing reliable metrics stay N/D. This protocol
 does not impose a new approval gate on the already accepted binary.

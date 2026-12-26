@@ -19,8 +19,9 @@ ca0afcc5daf04a89941ec9ceaaf3eff631f88d7b. Pełne źródła Open Watcom:
 https://github.com/open-watcom/open-watcom-v2/tree/ca0afcc5daf04a89941ec9ceaaf3eff631f88d7b
 
 Runtime i jego warunki nie zmieniły się w Stage 9; build sprawdza zgodność
-rekordów OMF oraz listę modułów. v0.6.1 zatwierdzono funkcjonalnie decyzją operatora. Długie próby i narzut
-pozostają niezweryfikowane; nie zmienia to oryginalnych warunków licencji.
+rekordów OMF oraz listę modułów. v0.6.1 zatwierdzono funkcjonalnie decyzją
+operatora. Późniejsze obserwacje wydajności nie zmieniają oryginalnych
+warunków licencji. [Status wydania](RELEASE_STATUS.md).
 
 Ikona CRT jest zasobem projektu uzyskanym z obrazu wygenerowanego dla niego,
 bez obrazu referencyjnego, objętym MIT w zakresie praw operatora. Nie deklaruje

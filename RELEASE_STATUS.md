@@ -27,14 +27,21 @@ identyczne. Nowej budowy z publicznego SOURCE.zip nie wykonywano na polecenie
 operatora. Wcześniejszy host/ABI/PE i czysta budowa prywatnych źródeł dotyczą
 tej samej zaakceptowanej wersji; nie przedstawia się ich jako nowego testu ZIP.
 
-Długotrwałe próby, narzut CPU/RAM, trend uchwytów i USER/GDI pozostają
-**niezweryfikowane**. Cele <=1 punkt procentowy CPU i <=2 MiB prywatnej pamięci
-nie są wykazanymi wynikami. Rozmiar EXE nie jest zużyciem RAM. Nie deklaruje
-się pełnej zgodności Win98/98 SE; Windows 7 pozostaje niewspierany.
+## Uzupełnienie dokumentacji po testach (Stage 9.2)
+
+W porównawczych próbach na fizycznym Windows ME / Intel i440BX nie wykazano jednoznacznego spadku wydajności; nie wyznaczono liczbowego narzutu CPU. Krótki test uruchamiania i zamykania wykazał zmianę globalnego zajęcia RAM rzędu 0,5 MiB. Nie jest to pomiar prywatnej pamięci procesu ani gwarancja dla innych konfiguracji.
+W krótkiej sesji nie zaobserwowano narastania zajęcia RAM podczas pracy iBX;
+nie wyklucza to wycieków w innych warunkach lub przy dłuższej pracy. Globalny
+RAM zależy także od systemu, cache i narzędzia pomiarowego. Dalsza walidacja
+stabilności, trendów uchwytów i USER/GDI pozostaje otwarta. Nie deklaruje się
+pełnej zgodności Win98/98 SE; Windows XP/Vista/7 pozostają niewspierane.
+Aktualizacja dotyczy dokumentacji repozytorium, nie istniejących archiwów
+wydania, tagu ani EXE. Surowe raporty pozostają prywatne.
 
 English: the operator approved functional acceptance (21/21 PASS for v0.6.1).
-Stage 9/9.1 are functionally closed; long-duration tests and CPU/RAM overhead
-remain unverified. The accepted executable was neither changed nor rebuilt.
+Stage 9/9.1 are functionally closed. Comparative tests on real Windows ME / Intel i440BX hardware did not show a clear performance loss; CPU overhead was not quantified. A short start/exit test showed a change in global physical RAM usage of about 0.5 MiB. This is not a measurement of private process memory or a guarantee for other configurations.
+Extended stability and resource-trend validation remain open. The accepted
+executable was neither changed nor rebuilt by this documentation update.
 Release source preprocessing tokens match the accepted build's Release path;
 this is not a new binary rebuild. Publication is manual, as a pre-release.
 

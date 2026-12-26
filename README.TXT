@@ -2,29 +2,32 @@ iBX Task Manager v0.6.1 Preview - Release
 Autorzy: GrzesioMPC & ChatGPT/Codex. GrzesioMPC Made Year 2026.
 
 Uruchom IBXTM.EXE z osobnego katalogu. Zachowaj LICENSE, WATCOM.TXT,
-NOTICE.TXT i RUNTIME.TXT. Nie kopiuj bibliotek systemowych ani sterownikÛw.
-OdbiÛr funkcjonalny operatora: 21/21 PASS. EXE 100864 B / 98.5 KiB, SHA256:
+NOTICE.TXT i RUNTIME.TXT. Nie kopiuj bibliotek systemowych ani sterownik√≥w.
+Odbi√≥r funkcjonalny operatora: 21/21 PASS. EXE 100864 B / 98.5 KiB, SHA256:
 e2dafb06e253529d54aece84b9ab6e5f72f48316d21063af569fbc60c749c5cb
 Zaakceptowany EXE zachowano bez zmian i bez ponownej kompilacji.
 
 Windows 98/98 SE/ME, Pentium II lub nowszy, Win32 ANSI/Ring 3. UI polskie.
 Aplikacje/procesy i chronione operacje, Ctrl+N, CPU/RAM/SWAP/zasoby, historia,
-CPUID/PnP, Autostart odczytowy i wy≥πcznie w≥asny Run, trzy ikony Tray.
-RÍczne Zmierz CPU (~4 s) i Odczytaj GPU; nic nie startuje automatycznie.
-Krok 1 MHz nie oznacza dok≥adnoúci. Ostatni poprawny wynik TSC jest
+CPUID/PnP, Autostart odczytowy i wy≈ÇƒÖcznie w≈Çasny Run, trzy ikony Tray.
+Rƒôczne Zmierz CPU (~4 s) i Odczytaj GPU; nic nie startuje automatycznie.
+Krok 1 MHz nie oznacza dok≈Çadno≈õci. Ostatni poprawny wynik TSC jest
 historyczny w sesji; restart daje N/D. Nieznane GPU pozostaje N/D, bez
-zegara/temperatur/benchmarku GPU. Pauza CPU/GPU ma wspÛlny komunikat.
-Tray ma niezaleøne 1000/2000/5000/10000 ms, pauzÍ i F5.
+zegara/temperatur/benchmarku GPU. Pauza CPU/GPU ma wsp√≥lny komunikat.
+Tray ma niezale≈ºne 1000/2000/5000/10000 ms, pauzƒô i F5.
 
-D≥ugie prÛby i narzut CPU/RAM pozostajπ niezweryfikowane. Rozmiar EXE nie
-jest RAM; liczniki CPU i SYSTEM/USER/GDI sπ globalne. CPU/RAM procesÛw N/D.
-Brak pe≥nego odbioru Win98/SE; Windows 7 niewspierany. Wpis PnP bywa
-historyczny, uptime jest minimum, SWAP nie oznacza d≥ugoúci pliku.
-WspÛlny mutex przywraca istniejπce okno. W≥asny Autostart jest jawny;
-przeniesiony EXE moøe zg≥osiÊ konflikt, bez automatycznej migracji.
+Pr√≥by por√≥wnawcze na ME nie wykaza≈Çy jednoznacznego spadku wydajno≈õci.
+Narzutu CPU nie wyznaczono liczbowo. Zmiana globalnego RAM ~0,5 MiB
+nie jest prywatnƒÖ pamiƒôciƒÖ procesu; rozmiar EXE r√≥wnie≈º niƒÖ nie jest.
+Dalsze testy d≈Çugotrwa≈Çe pozostajƒÖ otwarte. Liczniki CPU i SYSTEM/USER/GDI
+sƒÖ globalne. CPU/RAM proces√≥w N/D.
+Brak pe≈Çnego odbioru Win98/SE; Windows XP/Vista/7 niewspierane. Wpis PnP bywa
+historyczny, uptime jest minimum, SWAP nie oznacza d≈Çugo≈õci pliku.
+Wsp√≥lny mutex przywraca istniejƒÖce okno. W≈Çasny Autostart jest jawny;
+przeniesiony EXE mo≈ºe zg≈Çosiƒá konflikt, bez automatycznej migracji.
 
-W≥asne materia≥y: MIT. Open Watcom: oryginalna SOWPL 1.0, nie MIT.
-Pe≥ne licencje i ürÛd≥a sπ teø w Pomoc - Licencje, offline z samym EXE.
-Publiczne ürÛd≥a Release: SOURCE.zip / repozytorium wydania v0.6.1.
+W≈Çasne materia≈Çy: MIT. Open Watcom: oryginalna SOWPL 1.0, nie MIT.
+Pe≈Çne licencje i ≈∫r√≥d≈Ça sƒÖ te≈º w Pomoc - Licencje, offline z samym EXE.
+Publiczne ≈∫r√≥d≈Ça Release: SOURCE.zip / repozytorium wydania v0.6.1.
 Repozytorium: https://github.com/grzesiompc-oss/iBX-Task-Manager
-RUNTIME.TXT wskazuje konkretne ürÛd≥a runtime; TESTME.TXT dalszπ walidacjÍ.
+RUNTIME.TXT wskazuje konkretne ≈∫r√≥d≈Ça runtime; TESTME.TXT dalszƒÖ walidacjƒô.

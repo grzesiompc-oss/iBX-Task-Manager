@@ -5,6 +5,12 @@ Windows 9x, ze szczególnym uwzględnieniem Windows ME i platformy Intel i440BX.
 Autorzy: **GrzesioMPC & ChatGPT/Codex**. GrzesioMPC Made Year 2026.
 [English](README_EN.md).
 
+## Zrzut ekranu / Screenshot
+
+![iBX Task Manager](Obraz%20rzeczywisty.bmp)
+
+*Zrzut z wcześniejszego wydania / Screenshot from an earlier release.*
+
 ## Funkcje Release
 
 - Aplikacje: przełączanie, zamykanie okna po potwierdzeniu i przejście do PID właściciela.

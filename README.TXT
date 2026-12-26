@@ -1,75 +1,30 @@
-iBX Task Manager 0.5.0 - Preview
-================================
-Autor: GrzesioMPC & ChatGPT/Codex
-GrzesioMPC Made Year 2026
+iBX Task Manager v0.6.1 Preview - Release
+Autorzy: GrzesioMPC & ChatGPT/Codex. GrzesioMPC Made Year 2026.
 
-O PROJEKCIE
------------
-iBX Task Manager to lekki, natywny mened¿er zadañ dla Windows 9x,
-ze szczególnym uwzglêdnieniem Windows ME i platformy Intel i440BX.
-Interfejs inspirowany jest mened¿erem zadañ Windows 2000.
-Program napisano w C, wykorzystuj¹c Win32 ANSI i Open Watcom.
-Nie wymaga w³asnego sterownika VxD ani zmian konfiguracji sprzêtu.
+Uruchom IBXTM.EXE z osobnego katalogu. Zachowaj LICENSE, WATCOM.TXT,
+NOTICE.TXT i RUNTIME.TXT. Nie kopiuj bibliotek systemowych ani sterowników.
+Odbiór funkcjonalny operatora: 21/21 PASS. EXE 100864 B / 98.5 KiB, SHA256:
+e2dafb06e253529d54aece84b9ab6e5f72f48316d21063af569fbc60c749c5cb
+Zaakceptowany EXE zachowano bez zmian i bez ponownej kompilacji.
 
-FUNKCJE WYDANIA RELEASE
-----------------------
-- Lista aplikacji, prze³¹czanie i zamykanie okien.
-- Lista procesów, informacje i zabezpieczone zakoñczenie procesu.
-- Uruchamianie nowych zadañ (Ctrl+N).
-- Monitor CPU, RAM, zasobów SYSTEM/USER/GDI i pliku wymiany.
-- Czas pracy systemu (minimalny potwierdzony).
-- Autostart: przegl¹d wpisów i zarz¹dzanie w³asnym wpisem programu.
-- Identyfikacja CPU, cech CPUID, cache i zapisanych urz¹dzeñ PCI/PnP.
-- Ikony CPU, RAM i zasobów w zasobniku systemowym.
-- Niezale¿ne interwa³y okna i zasobnika, pauza i odœwie¿anie F5.
-- Zapamiêtywanie ustawieñ oraz uruchamianie w zasobniku.
+Windows 98/98 SE/ME, Pentium II lub nowszy, Win32 ANSI/Ring 3. UI polskie.
+Aplikacje/procesy i chronione operacje, Ctrl+N, CPU/RAM/SWAP/zasoby, historia,
+CPUID/PnP, Autostart odczytowy i wy³¹cznie w³asny Run, trzy ikony Tray.
+Rêczne Zmierz CPU (~4 s) i Odczytaj GPU; nic nie startuje automatycznie.
+Krok 1 MHz nie oznacza dok³adnoœci. Ostatni poprawny wynik TSC jest
+historyczny w sesji; restart daje N/D. Nieznane GPU pozostaje N/D, bez
+zegara/temperatur/benchmarku GPU. Pauza CPU/GPU ma wspólny komunikat.
+Tray ma niezale¿ne 1000/2000/5000/10000 ms, pauzê i F5.
 
-WYMAGANIA I ZGODNOŒÆ
--------------------
-Docelowo: Windows 98, 98 SE i ME, procesor klasy Pentium II lub nowszy.
-Fizyczne testy funkcjonalne: Windows ME, MSI MS-6163, Intel i440BX,
-procesor Intel P6 Coppermine i NVIDIA GeForce4 MX 440.
-Pe³na zgodnoœæ z Windows 98/98 SE nie zosta³a jeszcze potwierdzona.
-Windows 7: zaobserwowano czêœciowe dzia³anie w trybie zgodnoœci;
-nie jest to oficjalnie obs³ugiwany system. CPU, SWAP i lista procesów
-nie dzia³aj¹ tam prawid³owo. Inne odczyty mog¹ mieæ inn¹ semantykê.
+D³ugie próby i narzut CPU/RAM pozostaj¹ niezweryfikowane. Rozmiar EXE nie
+jest RAM; liczniki CPU i SYSTEM/USER/GDI s¹ globalne. CPU/RAM procesów N/D.
+Brak pe³nego odbioru Win98/SE; Windows 7 niewspierany. Wpis PnP bywa
+historyczny, uptime jest minimum, SWAP nie oznacza d³ugoœci pliku.
+Wspólny mutex przywraca istniej¹ce okno. W³asny Autostart jest jawny;
+przeniesiony EXE mo¿e zg³osiæ konflikt, bez automatycznej migracji.
 
-URUCHOMIENIE
-------------
-Rozpakuj wydanie Release do osobnego katalogu i uruchom IBXTM.EXE.
-Nie kopiuj ani nie podmieniaj bibliotek systemowych lub sterowników.
-Program zapamiêtuje ustawienia bie¿¹cego u¿ytkownika w rejestrze.
-W razie konfliktu w³asnego autostartu wy³¹cz wpis w poprzedniej
-wersji uruchomionej z pierwotnej œcie¿ki, nastêpnie w³¹cz w nowej.
-
-OGRANICZENIA WERSJI 0.5.0
-------------------------
-N/D oznacza brak wiarygodnych danych, a nie wartoœæ zero.
-CPUUsage pochodzi z liczników systemowych Windows 9x.
-Nie jest niezale¿nym pomiarem fizycznego obci¹¿enia procesora.
-Wpisy PCI/PnP nie potwierdzaj¹ bie¿¹cej konfiguracji magistrali.
-Pomiar TSC i rêczny odczyt GPU nie s¹ dostêpne w Release 0.5.0.
-Taktowania GPU/VRAM, FSB, mno¿nik i aktywne DMA/AGP mog¹ byæ N/D.
-Autostart innych aplikacji jest tylko do odczytu.
-Nie ma monitorowania transferów dyskowych ani Ethernetu.
-Rzeczywisty narzut CPU/RAM nie zosta³ jeszcze iloœciowo potwierdzony.
-Wydanie Preview nie oznacza pe³nej walidacji wszystkich konfiguracji.
-
-DALSZY ROZWÓJ
--------------
-Optymalizacja Release, pomiar TSC z rozdzielczoœci¹ 1 MHz,
-udostêpnienie pomiaru CPU i identyfikacji GPU w Release,
-dokoñczenie Autostartu oraz testy zgodnoœci i stabilnoœci.
-Dalsze funkcje zale¿¹ od dostêpnoœci bezpiecznych Ÿróde³ danych.
-
-POCHODZENIE I LICENCJE
----------------------
-Wersja Developer jest prywatnym œrodowiskiem badawczym projektu.
-Informacje o licencji w³asnego kodu nale¿y sprawdziæ w repozytorium.
-Program wykorzystuje niemodyfikowane sk³adniki biblioteki Open Watcom.
-Portions Copyright (c) 1983-2002 Sybase, Inc. All Rights Reserved.
-Open Watcom: https://github.com/open-watcom/open-watcom-v2
-Warunki licencji Open Watcom nale¿y do³¹czyæ do dystrybucji.
-Projekt niezale¿ny, niepowi¹zany z Microsoft, Intel ani NVIDIA.
-
-Nowoczesna diagnostyka. Klasyczny interfejs. Natywna architektura.
+W³asne materia³y: MIT. Open Watcom: oryginalna SOWPL 1.0, nie MIT.
+Pe³ne licencje i Ÿród³a s¹ te¿ w Pomoc - Licencje, offline z samym EXE.
+Publiczne Ÿród³a Release: SOURCE.zip / repozytorium wydania v0.6.1.
+Repozytorium: https://github.com/grzesiompc-oss/iBX-Task-Manager
+RUNTIME.TXT wskazuje konkretne Ÿród³a runtime; TESTME.TXT dalsz¹ walidacjê.

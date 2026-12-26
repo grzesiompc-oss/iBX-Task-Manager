@@ -1,52 +1,25 @@
-# Ręczna publikacja zatwierdzonego Stage 8.1 / Manual publication
+# Ręczna publikacja v0.6.1 Preview
 
-Stage 8.1 zatwierdzono po pozytywnym niezależnym audycie technicznym i testach
-Windows ME operatora. [Identyfikacja artefaktu i zakres dowodu](RELEASE_STATUS.md).
-Nie wykonano publikacji ani inicjalizacji repozytorium. Aplikacji nie kompilować
-ponownie do tego wydania; użyć zaakceptowanego EXE z gotowej paczki.
+Wydanie zatwierdzono funkcjonalnie. Użyj gotowego zaakceptowanego EXE;
+nie kompiluj go ponownie na potrzeby tej publikacji. Niczego nie opublikowano automatycznie.
 
-## Repozytorium — dokładny zakres
+1. **Repozytorium:** całą zawartość katalogu
+   `iBX Task Manager v0.6.1 Preview/source/` umieść jako katalog główny
+   repozytorium, z `.gitattributes` i `.gitignore`, bez dodatkowego poziomu source/.
+   SOURCE_SHA256SUMS wymienia komplet (bez własnej sumy).
+2. **GitHub Releases:** z `iBX Task Manager v0.6.1 Preview/` dołącz dokładnie
+   **BINARY.zip**, **SOURCE.zip** i **SHA256SUMS**. To trzy załączniki.
+3. Tag **v0.6.1**, nazwa **iBX Task Manager v0.6.1 Preview**, **Pre-release**.
+   Repozytorium: https://github.com/grzesiompc-oss/iBX-Task-Manager
+4. Zachowaj istniejący tag/Release/archiwa v0.5.0. Opisz zatwierdzony odbiór
+   funkcjonalny oraz nadal niezweryfikowane długie próby i narzut CPU/RAM.
 
-Z lokalnego katalogu **iBX Task Manager v0.5.0 Preview/source/** przenieś
-**całą zawartość jako katalog główny repozytorium**, łącznie z plikami
-`.gitattributes` i `.gitignore`. Nie dodawaj dodatkowego poziomu `source/`.
-Komplet obejmuje src/, assets/, tools/, licenses/, build.sh, dokumentację,
-LICENSE oraz SOURCE_SHA256SUMS. Nie kopiuj katalogu nadrzędnego projektu,
-release/, audit/, evidence/, historii releases, toolchainu ani prywatnego Developer.
-Pełna lista plików repozytorium jest w SOURCE_SHA256SUMS (bez jego własnej sumy).
+Nie kopiuj prywatnego projektu, raportów, audytów, Developer, map/surowych EXE,
+toolchainu lub historii releases. PUBLIC_SHA256SUMS jest pełnym lokalnym
+manifestem zestawu; nie jest czwartym wymaganym załącznikiem. release/ jest
+rozpakowanym odpowiednikiem BINARY.zip. Operator publikuje ręcznie.
 
-Upload the entire contents of the local source/ directory as the repository
-root, including .gitattributes and .gitignore. Do not upload the parent project
-or put the files under an extra source/ level. The source manifest lists all
-payload files; it excludes its own checksum.
-
-## GitHub Releases — dokładnie trzy załączniki
-
-Z katalogu **iBX Task Manager v0.5.0 Preview/** dodaj:
-
-1. **IBXTM_V050_PREVIEW_BINARY.zip** — zatwierdzony Release i wymagane dokumenty.
-2. **IBXTM_V050_PREVIEW_SOURCE.zip** — dokładna publiczna kopia źródeł.
-3. **SHA256SUMS** — sumy SHA256 obu powyższych archiwów.
-
-The three release assets are the binary ZIP, source ZIP and SHA256SUMS above.
-PUBLIC_SHA256SUMS is a complete local staging manifest; it is not a fourth
-required release asset. Unpacked release/ is a local mirror of the binary ZIP.
-
-## Ustawienia i kolejność
-
-1. Ręcznie utwórz repozytorium i umieść wyłącznie wskazane źródła. Zachowaj
-   istniejące LICENSE i informacje Open Watcom; nie generuj zamienników.
-2. Na commicie zawierającym te pliki utwórz tag **v0.5.0**. Przygotuj wydanie
-   o dokładnej nazwie **iBX Task Manager v0.5.0 Preview** i oznacz **Pre-release**.
-3. Dołącz trzy wymienione pliki, sprawdź ich sumy i opis. Opisz zatwierdzony
-   zakres ME oraz ograniczenia Preview, bez deklaracji pełnego Win98/SE,
-   wsparcia Win7 lub niezmierzonego narzutu CPU/RAM.
-4. Operator publikuje przygotowane wydanie ręcznie. Skrypty projektu nie
-   wykonują git push ani działań na koncie GitHub.
-
-Create tag v0.5.0 on the commit containing these exact files, use the release
-title above and mark it as a pre-release. Attach the three specified assets.
-The operator performs publication manually; no push or account operation is
-performed by the project scripts.
-
-[GitHub: managing releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
+English: upload the entire source/ contents as repository root, preserving
+hidden files. Attach BINARY.zip, SOURCE.zip and SHA256SUMS to tag v0.6.1,
+title iBX Task Manager v0.6.1 Preview, marked pre-release. Preserve v0.5.0.
+No account action, git push or automatic publication is performed here.

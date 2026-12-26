@@ -1,49 +1,28 @@
-# Znane ograniczenia / Known limitations
+# Ograniczenia / Known limitations
 
-- **Platformy / Platforms:** celem są Win98/98 SE/ME, testowany zakres zatwierdzono
-  na fizycznym ME. Pełne pokrycie Win98/98 SE, języków, DPI i motywów pozostaje
-  otwarte. Windows 7 compatibility mode is an unsupported partial observation.
-- **CPU:** systemowy `KERNEL\CPUUsage` Windows 9x, bez korekty spoczynku lub
-  sztucznego skalowania. Tryb ścisły pokazuje N/D. This is a Windows counter,
-  not an independent physical CPU measurement. Per-process CPU/RAM are N/D.
-- **SWAP:** VMM counters are validated for type, length, semantics and units.
-  They describe allocation/use/defective area, not direct reads of WIN386.SWP.
-  `MaxPagingFileSize` is a startup-only configuration limit in KiB; it is not
-  current usage or file length. `GlobalMemoryStatus` commitment figures are
-  separate. The earlier DIR 0 B / VMM 48 MiB observation remains unresolved.
-  Metadata recognition currently covers the documented Polish ACP/CP852 descriptions;
-  another language or unknown contract can produce N/D. Counter reads are not atomic.
-- **Sprzęt / Hardware:** CPUID features do not prove OS support for executing SSE.
-  Cache requires a recognized Intel CPUID(2) descriptor; unknown cache is N/D.
-  PnP registry entries may be historical. Inventory is cached for the session and
-  limited to 96 rows. Board model, SPD, active AGP/IRQ/DMA and RAM clocks are unavailable.
-  Release v0.5.0 has no TSC measurement or manual GPU query. GPU/VRAM clocks,
-  multiplier and FSB remain N/D; recorded PnP graphics names are separate.
-- **Autostart / Startup:** other entries are read-only. No Run-/folder editing,
-  automatic migration or permanent deletion is implemented. Only the exact own
-  HKCU Run entry can be changed after confirmation, ownership checks and backup
-  before removal. Win9x registry operations are not transactions. Enumeration
-  compatible with one MSConfig installation does not establish reversible writes.
-- **Procesy / Processes:** full DWORD PIDs, path/module identity and one retained
-  process handle are required. Uncertain identities and critical processes are
-  refused; there is no force override. Executable image size is not process RAM.
-- **Czas / Time:** 32-bit GetTickCount wraps. Unobserved multiple wraps cannot be
-  reconstructed; displayed Windows uptime is a minimum. Scheduling is not a
-  millisecond timing guarantee. N/D and old cached data are distinct from zero.
-- **Koszt / Cost:** no quantitative <=1% CPU or <=2 MiB extra RAM result exists.
-  Long USER/GDI/handle and stability testing remains incomplete. EXE exceeds the
-  soft 256 KiB target. File size and SizeOfImage do not establish RAM overhead.
-- **Zakres / Scope:** no Ethernet/disk transfer monitor, clock/voltage controls,
-  driver installation or Ctrl+Alt+Del integration. Future plans are not v0.5.0 features.
-- **Odbiór / Acceptance:** Stage 8.1 physical Windows ME tests and the release
-  identified by the supplied manifest are approved by the operator. This is
-  not an independent SHA256 recalculation on ME: the photograph confirms the
-  manifest text. Host tests remain distinct from operator physical tests.
-  See RELEASE_STATUS.md for the accepted artifact and scope.
-- **Pomoc / Help:** references to private Developer features remain in
-  “Obsługa i ograniczenia” by operator decision, pending correction in Stage 9.
-  These functions are unavailable in Release v0.5.0.
-- **Licencje / Licenses:** full original license texts and pinned source details
-  are embedded in the EXE. Source provenance and distribution conditions have
-  separate documented evidence; a working dialog is not automatic legal clearance.
-  Changing the runtime requires reviewing those details before distribution.
+- Odbiór funkcjonalny v0.6.1 zatwierdzono; długotrwałe próby i narzut CPU/RAM
+  pozostają niezweryfikowane. Cele <=1 pp CPU i <=2 MiB prywatnej pamięci nie
+  są pomiarami. File size / SizeOfImage do not establish private RAM.
+- ME nie ustanawia pełnego pokrycia Win98/SE, języków, DPI i motywów.
+  Windows 7 is unsupported. N/D means missing/untrusted data, not zero.
+- CPUUsage jest globalnym licznikiem Windows, bez korekty spoczynku;
+  SYSTEM/USER/GDI również są globalne. CPU/RAM procesów pozostają N/D.
+- TSC tylko na żądanie, CPUID/SEH/GetTickCount, 4000–10000 ms. Krok 1 MHz
+  nie oznacza takiej dokładności. Ostatni wynik jest historyczny, tylko w sesji.
+  Nie wylicza się FSB/mnożnika ani nie koryguje wyniku do BIOS/modelu.
+- GPU model/vendor z aktywnego adaptera Windows, cache sesji. Nierozpoznane
+  dane to N/D. Bez nowych mechanizmów GPU, zegarów GPU/VRAM, temperatur lub
+  benchmarków. No NVIDIA library execution or direct hardware access.
+- PnP może być historyczne. Cache CPU wymaga rozpoznanych deskryptorów.
+  Brak SPD, aktywnego AGP/IRQ/DMA i modelu płyty z samego ID chipsetu.
+- SWAP opisuje liczniki VMM i limit SYSTEM.INI, nie długość WIN386.SWP.
+  Nieznany kontrakt/licznik daje N/D; odczyty nie są atomowe.
+- Cudzy Autostart tylko do odczytu. Własny wpis Run wymaga kontroli własności,
+  zgody i kopii. Brak automatycznej migracji; rejestr Win9x nie jest transakcją.
+- Proces wymaga aktualnej tożsamości/PID/uchwytu; krytyczne lub niepewne
+  przypadki są odmawiane. Rozmiar obrazu EXE nie jest pamięcią procesu.
+- Uptime jest minimum; nieobserwowane wielokrotne obroty DWORD są nieodtwarzalne.
+- Ring 3, bez sterownika, portów/PCI/MSR/PLL i zmian BIOS lub parametrów GPU.
+  Brak Ethernet/dysku, benchmarku, nowej zakładki lub edycji cudzego Autostartu.
+- Źródła są wydzielonym Release; nowej budowy SOURCE.zip nie wykonywano przy
+  przygotowaniu publikacji. [Zakres dowodu](RELEASE_STATUS.md).

@@ -108,9 +108,12 @@ Reserved.; oraz osobny oryginalny zapis Copyright (c) 2025 The Open Watcom
 Contributors. All Rights Reserved. Daty pochodzą ze źródeł runtime, nie z
 bannera kompilatora. Wymagane zastrzeżenia są w pełnej SOWPL w EXE i paczce.
 
-Materiały dotyczące poprzedniej blokady informacji/źródeł zostały udokumentowane
-i ocenione odrębnie od samego istnienia okna. Niezależny audyt techniczny
-ChatGPT zakończył się pozytywnie, a operator zatwierdził testy Windows ME
-i Stage 8.1. Zatwierdzony artefakt i zakres dowodu opisuje RELEASE_STATUS.md.
-Finalne paczki przygotowano do ręcznej publikacji bez zmiany EXE lub kompilacji.
-Oryginalne warunki Open Watcom pozostają bez zmian.
+## v0.6.1 Preview
+
+Zachowano te same 19 modułów i referencje OMF ze zweryfikowanego Stage 8.1.
+Kontrola ich kodu/danych/symboli/relokacji i listy linkera została wykonana
+podczas zaakceptowanej budowy v0.6.1. Covered Code i oryginalnych licencji
+nie zmieniano. Mechanizm pominięcia zer BSS nie zmienia runtime lub obrazu
+sekcji w pamięci. Przy pakowaniu do publikacji nie wykonywano nowej kompilacji.
+Operator zamknął Stage 9/9.1 funkcjonalnie; długie próby i narzut CPU/RAM
+pozostają niezweryfikowane. [Status wydania](RELEASE_STATUS.md).

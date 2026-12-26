@@ -112,3 +112,12 @@ void ibx_swap_sample(IbxSwapSource *s)
     }
     ibx_swap_compute(&value);s->current=value;
 }
+void ibx_swap_info(const IbxSwapSource *s,unsigned i,char *out)
+{
+    const IbxSwapDiagnostic *d;const char *reason;
+    static const char *reasons[]={"metadane poprawne","brak klucza metadanych","błąd Differentiate","semantyka niepotwierdzona",
+        "błąd Description","jednostka/opis niepotwierdzone","nie otwarto StartStat","nie otwarto StatData",
+        "błąd odczytu wartości","nieobsługiwany typ","nieprawidłowa długość","wartość 4 B poprawna"};
+    if(i>=3) {out[0]=0;return;}d=&s->diagnostic[i];reason=d->reason<=IBX_SW_VALID?reasons[d->reason]:"N/D";
+    wsprintfA(out,"%s\r\nOstatnia próba: %s\r\nFaza: %s; kod API: %lu\r\nTyp: %lu; bajty: %lu; surowe: %08lX\r\nDifferentiate: %s\r\nDescription (%lu B, kodowanie %u): %s\r\n\r\nMaski metadane/start/ważne: %u/%u/%u\r\nBajty są jednostką tylko przy rozpoznanym opisie.\r\nDiagnostyka używa danych z ostatniej rundy.",names[i],reason,d->phase==0?"metadane":d->phase==1?"StartStat":"StatData",d->error,d->type,d->bytes,d->raw,d->differentiate,d->description_bytes,d->encoding,d->description,s->semantic,s->started,s->current.valid);
+}

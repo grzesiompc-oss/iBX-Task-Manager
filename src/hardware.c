@@ -130,20 +130,43 @@ static void pci(IbxHardware *h)
     row(h,"Chipset (wpisy PnP)",bx?"Intel 82443BX / zgodne ID":"N/D","Wnioskowanie z zapisanych ID; bieżący chipset niepotwierdzony");
     row(h,"Mostek I/O (wpisy PnP)",piix?"Rodzina PIIX4 AB/EB/MB":"N/D","ID nie potwierdza samodzielnie wariantu ani rewizji PIIX4E");
 }
+void ibx_hardware_update(IbxHardware *h)
+{
+    IbxHardwareRow *r;IbxGraphics *g=&h->graphics;const char *v;
+    if(!h->ready)return;
+    r=&h->rows[h->clock_row];
+    if(h->clock.last_valid) {
+        wsprintfA(r->value,"ok. %lu MHz (TSC; ostatni zakończony)",h->clock.last_mhz);
+        ibx_copy(r->source,h->clock.state==IBX_CLOCK_OK?
+            "Ręczny pomiar: >=4 s, krok 1 MHz (nie dokładność); wynik z tej sesji":
+            ibx_clock_status(&h->clock),sizeof(r->source));
+    } else {
+        ibx_copy(r->value,h->clock.state==IBX_CLOCK_PENDING?"Pomiar w toku (ok. 4 s)":"N/D",sizeof(r->value));
+        ibx_copy(r->source,ibx_clock_status(&h->clock),sizeof(r->source));
+    }
+    r=&h->rows[h->graphics_row];
+    v=g->model[0]?g->model:"N/D";ibx_copy(r[0].value,v,sizeof(r[0].value));
+    ibx_copy(r[1].value,g->vendor[0]?g->vendor:"N/D",sizeof(r[1].value));
+    ibx_copy(r[2].value,g->driver[0]?g->driver:"N/D",sizeof(r[2].value));
+    if(g->ready)ibx_copy(r[0].source,g->reason,sizeof(r[0].source));
+}
 void ibx_hardware_read(IbxHardware *h)
 {
     if(h->ready)return;
     memset(h,0,sizeof(*h));++h->scans;
     row(h,"--- Procesor ---","","CPUID, cache i zegary");cpu(h);
-    row(h,"CPU MHz","N/D","Provider testowy tylko w Developer");
+    h->clock_row=h->count;h->clock.mhz=IBX_NA;
+    h->clock.reason=IBX_CLOCK_NO_REQUEST;
+    row(h,"Częstotliwość CPU","N/D","Brak pomiaru; rejestr ~MHz nie jest rzeczywistym zegarem");
     row(h,"Mnożnik CPU","N/D","Brak potwierdzonego bezpiecznego zrodla Ring 3");
     row(h,"FSB","N/D","Nie obliczamy bez znanego mnoznika");
     row(h,"--- Płyta główna i chipset ---","","Identyfikacja z systemowego zapisu PnP ponizej");
     row(h,"Model płyty","N/D","Nie utozsamiamy ID chipsetu z modelem plyty");
     row(h,"--- Pamięć ---","","Biezace RAM: zakladka Wydajnosc, wspolny pomiar");
     row(h,"Moduły RAM / taktowanie","N/D / N/D","Brak potwierdzonego bezpiecznego zrodla SPD/PLL");
-    row(h,"--- Karta graficzna ---","","Windows API na zadanie (Developer); bez zapisu");
-    row(h,"Model karty","N/D","Nowy provider testowy; w Release nieaktywny");
+    row(h,"--- Karta graficzna ---","","Windows API na żądanie; bez zapisu");
+    h->graphics_row=h->count;
+    row(h,"Model karty","N/D","Odczytaj GPU: ręczny odczyt aktywnego adaptera Windows");
     row(h,"Producent karty","N/D","Identyfikator aktywnego adaptera Windows");
     row(h,"Wersja sterownika","N/D","Systemowy DriverVersion; brak danych to N/D");
     row(h,"VRAM","N/D","Brak potwierdzonego kontraktu odczytu 45.23; nie pamiec GDI");
@@ -158,5 +181,5 @@ void ibx_hardware_read(IbxHardware *h)
     pci(h);
     row(h,"Źródła statyczne","Cache sesji","Ponowne uruchomienie programu odswieza inwentaryzacje");
     if(h->truncated)row(h,"Limit inwentaryzacji","Lista ograniczona","Maks. 96 wierszy; 256 urzadzen x 64 instancje");
-    h->ready=1;
+    h->ready=1;ibx_hardware_update(h);
 }

@@ -291,6 +291,7 @@ finish:
     return r->status;
 }
 IbxEndStatus ibx_process_end_checked(HWND owner,const IbxProcess *selected,IbxEndResult *r) {return verify_process(owner,selected,r,1);}
+IbxEndStatus ibx_process_inspect(const IbxProcess *selected,IbxEndResult *r) {return verify_process(NULL,selected,r,0);}
 const char *ibx_process_end_title(IbxEndStatus status)
 {
     switch(status) {

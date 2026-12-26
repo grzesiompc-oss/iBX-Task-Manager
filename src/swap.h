@@ -18,6 +18,7 @@ typedef struct {
     IbxSwap current;
     IbxSwapDiagnostic diagnostic[3];
 } IbxSwapSource;
+void ibx_swap_info(const IbxSwapSource *s,unsigned index,char *out);
 void ibx_swap_init(IbxSwapSource *s);
 void ibx_swap_demand(IbxSwapSource *s,int needed);
 void ibx_swap_sample(IbxSwapSource *s);

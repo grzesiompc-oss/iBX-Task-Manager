@@ -23,6 +23,7 @@ typedef struct {
     const char *phase,*reason;int requested;
     unsigned tested,passed;
 } IbxEndResult;
+IbxEndStatus ibx_process_inspect(const IbxProcess *selected,IbxEndResult *result);
 IbxEndStatus ibx_process_end_checked(HWND owner,const IbxProcess *selected,IbxEndResult *result);
 const char *ibx_process_end_title(IbxEndStatus status);
 void ibx_process_end_message(const IbxEndResult *result,char *out);

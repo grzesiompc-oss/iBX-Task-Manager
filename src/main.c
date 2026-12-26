@@ -16,36 +16,7 @@
 #include "scheduler.h"
 #include "tray_menu.h"
 #include "licensing.h"
-#define NEW 100
-#define EXIT 101
-#define FAST 110
-#define NORMAL 111
-#define SLOW 112
-#define CUSTOM 113
-#define PAUSE 114
-#define REFRESH 115
-#define OPEN 116
-#define CPU 120
-#define RAM 121
-#define RES 122
-#define MINTRAY 123
-#define COLORCPU 124
-#define COLORRAM 125
-#define COLOR_RESOURCE 126
-#define ABOUT 130
-#define PRIMARY 140
-#define SECONDARY 141
-#define STRICT_CPU 142
-#define WINDOW_INFO 143
-#define USAGE_INFO 156
-#define LICENSES 157
-#define GO_PROCESS 160
-#define STARTTRAY 161
-#define OWNSTART 162
-#define START_ENABLE 163
-#define START_DISABLE 164
-#define START_INFO 165
-#define START_REFRESH 166
+#include "commands.h"
 static HINSTANCE instance;
 static HWND main_window,tabs,views[5],status,primary,secondary,middle,start_buttons[4];
 static HMENU main_menu,main_tray_rate_menu;
@@ -55,6 +26,8 @@ static IbxMeasure measure;
 static IbxTray tray;
 static IbxHardware hardware;
 static char header_text[320];
+static HWND hardware_buttons[2];
+static int hardware_rendered;
 static IbxUptime uptime;
 static IbxSettings settings;
 static IbxStartup autostart;
@@ -83,7 +56,7 @@ static LRESULT CALLBACK input_proc(HWND w,UINT msg,WPARAM a,LPARAM b)
     if(msg==WM_CREATE) {
         in=(Input*)((CREATESTRUCTA*)b)->lpCreateParams; SetWindowLongA(w,GWL_USERDATA,(LONG)in);
         c[0]=CreateWindowA("STATIC",in->label,WS_CHILD|WS_VISIBLE,12,12,448,35,w,NULL,instance,NULL);
-        c[1]=in->edit=CreateWindowExA(WS_EX_CLIENTEDGE,"EDIT",in->text,WS_CHILD|WS_VISIBLE|WS_TABSTOP|ES_AUTOHSCROLL,12,52,448,24,w,(HMENU)10,instance,NULL);
+        c[1]=in->edit=CreateWindowExA(WS_EX_CLIENTEDGE,"EDIT",in->text,WS_CHILD|WS_VISIBLE|WS_TABSTOP|ES_AUTOHSCROLL,12,52,448,24,w,(HMENU)IBX_CTL_INPUT,instance,NULL);
         SendMessageA(in->edit,EM_LIMITTEXT,511,0);
         c[2]=CreateWindowA("BUTTON","OK",WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_DEFPUSHBUTTON,278,92,86,26,w,(HMENU)IDOK,instance,NULL);
         c[3]=CreateWindowA("BUTTON","Anuluj",WS_CHILD|WS_VISIBLE|WS_TABSTOP,374,92,86,26,w,(HMENU)IDCANCEL,instance,NULL);
@@ -144,12 +117,13 @@ static unsigned demand_now(void)
 static void render_hardware(void);
 static void schedule_timer(void)
 {
-    DWORD now=GetTickCount(),delay=ibx_schedule_delay(&scheduler,now);
+    DWORD now=GetTickCount(),delay=ibx_schedule_delay(&scheduler,now),clock_delay=ibx_clock_delay(&hardware.clock,now);
+    if(clock_delay && (!delay || clock_delay<delay))delay=clock_delay;
     KillTimer(main_window,1);timer_active=0;
     if(delay && !paused) {
         timer_active=SetTimer(main_window,1,delay,NULL)!=0;
         if(!timer_active) {
-            paused=1;
+            paused=1;ibx_clock_cancel_reason(&hardware.clock,IBX_CANCEL_TIMER);ibx_hardware_update(&hardware);
             if(hardware.ready && visible() && tab_index==4)render_hardware();ibx_measure_demand(&measure,0);
             MessageBoxA(main_window,"Nie utworzono czasomierza. Odświeżanie ręczne: F5.","iBX",MB_OK|MB_ICONEXCLAMATION);
         }
@@ -157,6 +131,10 @@ static void schedule_timer(void)
 }
 static void schedule(void)
 {
+    if(paused || !visible() || tab_index!=4) {
+        ibx_clock_cancel_reason(&hardware.clock,paused?IBX_CANCEL_PAUSE:!visible()?IBX_CANCEL_HIDDEN:IBX_CANCEL_TAB);
+        ibx_hardware_update(&hardware);
+    }
     if(hardware.ready && visible() && tab_index==4)render_hardware();
     ibx_schedule_config(&scheduler,GetTickCount(),!paused && visible() && (tab_index<2 || tab_index==3),!paused && tray.enabled,
         interval_ms,tray_interval_ms);
@@ -245,11 +223,31 @@ static void render_tasks(unsigned which,DWORD selected_pid,HWND selected_window,
 }
 static void render_hardware(void)
 {
-    unsigned i;
-    ibx_hardware_read(&hardware);count_rows(views[4],hardware.count);
-    for(i=0;i<hardware.count;++i) {
-        cell(views[4],i,0,hardware.rows[i].name);cell(views[4],i,1,hardware.rows[i].value);cell(views[4],i,2,hardware.rows[i].source);
+    unsigned i,row;int pending,gpu;
+    static int old_pending=-1,old_gpu=-1;
+    ibx_hardware_read(&hardware);ibx_hardware_update(&hardware);
+    if(!hardware_rendered) {
+        count_rows(views[4],hardware.count);
+        for(i=0;i<hardware.count;++i) {
+            cell(views[4],i,0,hardware.rows[i].name);cell(views[4],i,1,hardware.rows[i].value);cell(views[4],i,2,hardware.rows[i].source);
+        }
+        hardware_rendered=1;
+    } else for(i=0;i<4;++i) {
+        row=i?hardware.graphics_row+i-1:hardware.clock_row;
+        cell(views[4],row,1,hardware.rows[row].value);cell(views[4],row,2,hardware.rows[row].source);
     }
+    pending=hardware.clock.state==IBX_CLOCK_PENDING;
+    gpu=hardware.graphics.ready?(hardware.graphics.model[0]?1:2):0;
+    if(pending!=old_pending) {
+        EnableWindow(hardware_buttons[0],!pending);
+        SetWindowTextA(hardware_buttons[0],pending?"Pomiar CPU trwa...":"Zmierz CPU (~4 s)");
+    }
+    if(gpu!=old_gpu || pending!=old_pending) {
+        EnableWindow(hardware_buttons[1],!gpu && !pending);
+        SetWindowTextA(hardware_buttons[1],gpu==1?"GPU odczytano":gpu==2?"GPU: brak danych":"Odczytaj GPU");
+        old_gpu=gpu;
+    }
+    old_pending=pending;
 }
 static void uptime_text(char *out)
 {
@@ -272,6 +270,7 @@ static void refresh_run(unsigned force)
     unsigned window_demand=0,tray_demand=0;IbxDue due;IbxPoint saved,point;
     int index,window_due,tray_due;DWORD tick,selected_pid=0;HWND selected_window=NULL;char selected_class[80];
     if(refreshing)return;refreshing=1;selected_class[0]=0;tick=GetTickCount();ibx_uptime_observe(&uptime,tick);
+    if(ibx_clock_step(&hardware.clock,tick,visible() && tab_index==4 && !paused) && visible() && tab_index==4)render_hardware();
     due=ibx_schedule_due(&scheduler,tick,force);window_due=(due.flags&IBX_DUE_WINDOW)!=0;tray_due=(due.flags&IBX_DUE_TRAY)!=0;
     if(window_due && visible() && tab_index<2) {
         index=selected_index(views[tab_index]);
@@ -314,6 +313,7 @@ static void layout(void)
     MoveWindow(primary,8,height-64,150,26,TRUE); MoveWindow(middle,166,height-64,170,26,TRUE);
     MoveWindow(secondary,tab_index==0?344:166,height-64,170,26,TRUE);
     for(i=0;i<4;++i)MoveWindow(start_buttons[i],8+(int)i*154,height-64,146,26,TRUE);
+    MoveWindow(hardware_buttons[0],8,height-64,210,26,TRUE);MoveWindow(hardware_buttons[1],226,height-64,230,26,TRUE);
     MoveWindow(status,8,height-28,width-16,22,TRUE);
 }
 static void render_startup(void)
@@ -336,6 +336,7 @@ static void select_tab(void)
     ShowWindow(primary,tab_index<2?SW_SHOW:SW_HIDE); ShowWindow(secondary,tab_index<2?SW_SHOW:SW_HIDE);
     SetWindowTextA(primary,tab_index==0?"Przełącz":"Zakończ proces...");
     SetWindowTextA(secondary,tab_index==0?"Zamknij okno...":"Informacje o procesie");
+    for(i=0;i<2;++i)ShowWindow(hardware_buttons[i],tab_index==4?SW_SHOW:SW_HIDE);
     if(tab_index==4) render_hardware();
     if(tab_index==2) render_startup();
     layout();schedule(); if(!paused && !navigating) refresh_gui(); else update_status();
@@ -387,13 +388,13 @@ static LRESULT CALLBACK read_proc(HWND w,UINT msg,WPARAM a,LPARAM b)
     ReadView *v=(ReadView*)GetWindowLongA(w,GWL_USERDATA);RECT r;HWND edit,button;
     if(msg==WM_CREATE) {
         v=(ReadView*)((CREATESTRUCTA*)b)->lpCreateParams;SetWindowLongA(w,GWL_USERDATA,(LONG)v);
-        edit=CreateWindowExA(WS_EX_CLIENTEDGE,"EDIT",v->text,WS_CHILD|WS_VISIBLE|WS_TABSTOP|WS_VSCROLL|ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL,8,8,700,400,w,(HMENU)10,instance,NULL);
+        edit=CreateWindowExA(WS_EX_CLIENTEDGE,"EDIT",v->text,WS_CHILD|WS_VISIBLE|WS_TABSTOP|WS_VSCROLL|ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL,8,8,700,400,w,(HMENU)IBX_CTL_READ,instance,NULL);
         button=CreateWindowA("BUTTON","Zamknij",WS_CHILD|WS_VISIBLE|WS_TABSTOP|BS_DEFPUSHBUTTON,610,420,100,26,w,(HMENU)IDOK,instance,NULL);
         if(!edit || !button)return -1;
         SendMessageA(edit,WM_SETFONT,(WPARAM)ui_font,TRUE);SendMessageA(button,WM_SETFONT,(WPARAM)ui_font,TRUE);return 0;
     }
     if(msg==WM_SIZE) {
-        GetClientRect(w,&r);MoveWindow(GetDlgItem(w,10),8,8,r.right-16,r.bottom-50,TRUE);
+        GetClientRect(w,&r);MoveWindow(GetDlgItem(w,IBX_CTL_READ),8,8,r.right-16,r.bottom-50,TRUE);
         MoveWindow(GetDlgItem(w,IDOK),r.right-108,r.bottom-34,100,26,TRUE);return 0;
     }
     if(msg==WM_CLOSE || (msg==WM_COMMAND && (LOWORD(a)==IDOK || LOWORD(a)==IDCANCEL))) {DestroyWindow(w);return 0;}
@@ -439,6 +440,18 @@ static void action(UINT command)
     CHOOSECOLORA color; static COLORREF custom_colors[16]; DWORD bytes; IbxApp app; IbxProcess selected;
     if(command==EXIT) { DestroyWindow(main_window); return; }
     if(command==OPEN) { restore(); schedule(); return; }
+    if(command==CLOCK_REQUEST || command==GPU_REQUEST) {
+        if(paused) {
+            MessageBoxA(main_window,"Aby rozpocząć pomiar, wyłącz opcję Wstrzymaj w menu Odświeżanie.","Sprzęt",MB_OK);return;
+        }
+        if(tab_index!=4 || !visible() || paused) {
+            MessageBoxA(main_window,"Wymagana aktywna zakładka Sprzęt bez pauzy.","Sprzęt",MB_OK);return;
+        }
+        ibx_hardware_read(&hardware);
+        if(command==CLOCK_REQUEST)ibx_clock_start(&hardware.clock,hardware.cpuid_ok,hardware.tsc,1);
+        else ibx_graphics_read(&hardware.graphics);
+        render_hardware();schedule_timer();return;
+    }
     if(command==REFRESH) { if(tab_index==2)render_startup();refresh();return; }
     if(command>=FAST && command<=CUSTOM) {
         if(command==CUSTOM) {
@@ -525,7 +538,7 @@ static void action(UINT command)
     if(command==LICENSES) {
         const char *text=ibx_license_text(instance);
         if(text)show_read_text("Licencje",text);
-        else MessageBoxA(main_window,"Nie odczytano pełnej informacji licencyjnej z zasobów programu.","Licencje",MB_OK|MB_ICONEXCLAMATION);
+        else MessageBoxA(main_window,"Nie odczytano pełnej informacji licencyjnej.","Licencje",MB_OK|MB_ICONEXCLAMATION);
         return;
     }
     if(command==ABOUT) {MessageBoxA(main_window,ibx_about_text(),"O programie",MB_OK|MB_ICONINFORMATION);return;}
@@ -577,11 +590,11 @@ static LRESULT CALLBACK main_proc(HWND w,UINT msg,WPARAM a,LPARAM b)
     switch(msg) {
     case WM_CREATE:
         main_window=w; ui_font=(HFONT)GetStockObject(DEFAULT_GUI_FONT); make_menu();
-        tabs=CreateWindowA(WC_TABCONTROLA,"",WS_CHILD|WS_VISIBLE|WS_TABSTOP,0,0,100,26,w,(HMENU)10,instance,NULL);
+        tabs=CreateWindowA(WC_TABCONTROLA,"",WS_CHILD|WS_VISIBLE|WS_TABSTOP,0,0,100,26,w,(HMENU)IBX_CTL_TABS,instance,NULL);
         for(i=0;i<5;++i) {
             memset(&item,0,sizeof(item)); item.mask=TCIF_TEXT; item.pszText=(LPSTR)names[i]; SendMessageA(tabs,TCM_INSERTITEMA,i,(LPARAM)&item);
-            if(i!=3) views[i]=CreateWindowExA(WS_EX_CLIENTEDGE,WC_LISTVIEWA,"",WS_CHILD|WS_TABSTOP|LVS_REPORT|LVS_SINGLESEL|LVS_SHOWSELALWAYS,0,0,100,100,w,(HMENU)(20+i),instance,NULL);
-            else views[i]=CreateWindowA("IBXPerf","",WS_CHILD,0,0,100,100,w,(HMENU)23,instance,NULL);
+            if(i!=3) views[i]=CreateWindowExA(WS_EX_CLIENTEDGE,WC_LISTVIEWA,"",WS_CHILD|WS_TABSTOP|LVS_REPORT|LVS_SINGLESEL|LVS_SHOWSELALWAYS,0,0,100,100,w,(HMENU)(IBX_CTL_VIEW0+i),instance,NULL);
+            else views[i]=CreateWindowA("IBXPerf","",WS_CHILD,0,0,100,100,w,(HMENU)IBX_CTL_VIEW3,instance,NULL);
             SendMessageA(views[i],WM_SETFONT,(WPARAM)ui_font,TRUE);
         }
         if(!tabs || !views[0] || !views[1] || !views[2] || !views[3] || !views[4]) return -1;
@@ -591,7 +604,7 @@ static LRESULT CALLBACK main_proc(HWND w,UINT msg,WPARAM a,LPARAM b)
         column(views[1],3,"Priorytet bazowy",110); column(views[1],4,"RAM",70); column(views[1],5,"CPU procesu",130);
         column(views[4],0,"Parametr",190); column(views[4],1,"Wartość",315); column(views[4],2,"Źródło i wiarygodność",340);
         column(views[2],0,"Nazwa",180);column(views[2],1,"Stan",180);column(views[2],2,"Polecenie",380);column(views[2],3,"Lokalizacja",420);
-        status=CreateWindowA("STATIC","",WS_CHILD|WS_VISIBLE|SS_SUNKEN,0,0,100,22,w,(HMENU)30,instance,NULL);
+        status=CreateWindowA("STATIC","",WS_CHILD|WS_VISIBLE|SS_SUNKEN,0,0,100,22,w,(HMENU)IBX_CTL_STATUS,instance,NULL);
         primary=CreateWindowA("BUTTON","",WS_CHILD|WS_VISIBLE|WS_TABSTOP,0,0,150,26,w,(HMENU)PRIMARY,instance,NULL);
         secondary=CreateWindowA("BUTTON","",WS_CHILD|WS_VISIBLE|WS_TABSTOP,0,0,150,26,w,(HMENU)SECONDARY,instance,NULL);
         middle=CreateWindowA("BUTTON","Przejdź do procesu",WS_CHILD|WS_TABSTOP,0,0,170,26,w,(HMENU)GO_PROCESS,instance,NULL);
@@ -600,6 +613,9 @@ static LRESULT CALLBACK main_proc(HWND w,UINT msg,WPARAM a,LPARAM b)
             start_buttons[i]=CreateWindowA("BUTTON",labels[i],WS_CHILD|WS_TABSTOP,0,0,146,26,w,(HMENU)(START_ENABLE+i),instance,NULL);
             if(!start_buttons[i])return -1;SendMessageA(start_buttons[i],WM_SETFONT,(WPARAM)ui_font,TRUE);
         }
+        hardware_buttons[0]=CreateWindowA("BUTTON","Zmierz CPU (~4 s)",WS_CHILD|WS_TABSTOP,0,0,210,26,w,(HMENU)CLOCK_REQUEST,instance,NULL);
+        hardware_buttons[1]=CreateWindowA("BUTTON","Odczytaj GPU",WS_CHILD|WS_TABSTOP,0,0,230,26,w,(HMENU)GPU_REQUEST,instance,NULL);
+        for(i=0;i<2;++i) {if(!hardware_buttons[i])return -1;SendMessageA(hardware_buttons[i],WM_SETFONT,(WPARAM)ui_font,TRUE);}
         SendMessageA(middle,WM_SETFONT,(WPARAM)ui_font,TRUE);
         if(!status || !primary || !secondary || !middle) return -1;
         SendMessageA(status,WM_SETFONT,(WPARAM)ui_font,TRUE); SendMessageA(primary,WM_SETFONT,(WPARAM)ui_font,TRUE); SendMessageA(secondary,WM_SETFONT,(WPARAM)ui_font,TRUE);
@@ -621,7 +637,7 @@ static LRESULT CALLBACK main_proc(HWND w,UINT msg,WPARAM a,LPARAM b)
         if(a!=SIZE_MINIMIZED) layout();
         schedule(); return 0;
     case WM_POWERBROADCAST:
-        
+        ibx_clock_cancel_reason(&hardware.clock,IBX_CANCEL_POWER);ibx_hardware_update(&hardware);
         if(visible() && tab_index==4)render_hardware();schedule_timer();return TRUE;
     case WM_TIMER: if(a==1 && !paused) refresh_run(0); return 0;
     case WM_NOTIFY:
@@ -646,6 +662,8 @@ static LRESULT CALLBACK main_proc(HWND w,UINT msg,WPARAM a,LPARAM b)
 void WINAPI IBXStart(void)
 {
     WNDCLASSA wc; OSVERSIONINFOA os; MSG msg; HACCEL accelerator; ACCEL keys[2]; int result;
+    const char *title="iBX Task Manager " IBX_VERSION
+        ;
     session_start=GetTickCount();ibx_uptime_observe(&uptime,session_start);
     instance=GetModuleHandleA(NULL); memset(&os,0,sizeof(os)); os.dwOSVersionInfoSize=sizeof(os);
     if(!GetVersionExA(&os) || os.dwPlatformId!=VER_PLATFORM_WIN32_WINDOWS || os.dwMajorVersion!=4 || os.dwMinorVersion<10) {
@@ -661,7 +679,7 @@ ibx_header_read(&os,header_text,sizeof(header_text));
     wc.lpfnWndProc=read_proc;wc.lpszClassName="IBXRead";if(!RegisterClassA(&wc))ExitProcess(1);
     wc.lpfnWndProc=perf_proc; wc.lpszClassName="IBXPerf"; if(!RegisterClassA(&wc)) ExitProcess(1);
     wc.lpfnWndProc=main_proc; wc.lpszClassName="IBXTM01"; wc.hIcon=LoadIconA(instance,MAKEINTRESOURCEA(1)); if(!RegisterClassA(&wc)) ExitProcess(1);
-    main_window=CreateWindowA(wc.lpszClassName,"iBX Task Manager " IBX_VERSION,WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,780,560,NULL,NULL,instance,NULL);
+    main_window=CreateWindowA(wc.lpszClassName,title,WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,780,560,NULL,NULL,instance,NULL);
     if(!main_window) ExitProcess(2);
     memset(keys,0,sizeof(keys)); keys[0].fVirt=FVIRTKEY; keys[0].key=VK_F5; keys[0].cmd=REFRESH;
     keys[1].fVirt=FVIRTKEY|FCONTROL; keys[1].key='N'; keys[1].cmd=NEW; accelerator=CreateAcceleratorTableA(keys,2);

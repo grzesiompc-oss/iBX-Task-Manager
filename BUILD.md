@@ -70,17 +70,24 @@ Po zmianie licencji lub runtime trzeba ponownie sprawdzić pełną treść i odb
 UTF-8 sources are converted to CP1250 only in the build directory. The target
 and flags above retain the established Release ABI, startup, icon and safety
 checks. COFF/resource directory timestamps are normalized after linking.
-No TSC/GPU provider or report generator is present to enable through a macro.
+Manual TSC and the Windows GPU identity query are Release features. The private report generator and NVCPL implementation are absent.
 
-Budowa nie uruchamia aplikacji. Hostowe testy z makietami API nie zastępują
-Windows ME. Sprawdź [porównanie binariów](BINARY_COMPARISON.md) przed użyciem
-nowego EXE.
-Paczka zawiera zaakceptowany EXE o sumie wskazanej w RELEASE_STATUS.md.
-Finalizacja paczek po odbiorze obejmowała tylko dokumentację i manifesty;
-nie kompilowano aplikacji ponownie. Uprzedni dowód czystej budowy zachowano.
+## To wydanie
 
-The build does not execute the application. Host mocks do not validate Windows ME.
-The package contains the accepted executable identified in RELEASE_STATUS.md.
-Final packaging updated documentation/manifests only, without recompilation.
-The previous clean-build evidence is preserved. A different rebuilt binary
-does not inherit acceptance of the approved artifact.
+Publiczny build ma 21 jednostek C i zachowany mechanizm ręcznego TSC/GPU.
+Po linkowaniu tools/pe_layout.py pomija zweryfikowany zerowy ogon BSS,
+zachowując RVA/VirtualSize/kod/dane/zasoby i identyczny obraz sekcji. Nie jest
+to kompresja lub stub. GUI i pełne licencje pozostają w EXE.
+
+Zaakceptowany EXE jest wskazany w RELEASE_STATUS.md. Przy przygotowaniu
+publikacji nie wykonywano rekompilacji lub linkowania. Publiczne źródła
+porównano z wejściami zaakceptowanej budowy na poziomie tokenów preprocesora
+ścieżki Release. Nie deklaruje się nowej powtarzalnej budowy z SOURCE.zip.
+Inny samodzielny rebuild nie dziedziczy odbioru zaakceptowanego artefaktu.
+Toolchain, symbole i prywatne raporty nie są dołączone.
+
+The supplied binary is the accepted executable, preserved unchanged. Source
+preprocessing equivalence is checked; this publication preparation did not
+compile/link a new application or claim a new clean ZIP rebuild. A separate
+rebuild does not inherit acceptance of the supplied file. Long-duration
+tests and CPU/RAM overhead remain unverified.

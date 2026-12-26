@@ -7,4 +7,5 @@
 int ibx_cpu_available(void);
 void ibx_cpuid(unsigned leaf,unsigned *out);
 int ibx_cpuid_safe(unsigned leaf,unsigned *out);
+int ibx_tsc_capture(uint64_t *value,DWORD *tick,DWORD *span,DWORD *exception);
 #endif

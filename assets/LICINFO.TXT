@@ -1,4 +1,4 @@
-iBX Task Manager 0.5.0 Preview — licencje i pochodzenie
+iBX Task Manager 0.6.1 — licencje i pochodzenie
 
 Autorzy projektu: GrzesioMPC & ChatGPT/Codex.
 Copyright (c) 2026 GrzesioMPC.

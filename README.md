@@ -37,7 +37,7 @@ Plik: **100864 B / 98.5 KiB**, SHA256
 
 Windows 98/98 SE/ME, procesor klasy Pentium II lub nowszy, Win32 ANSI/Ring 3.
 Bez instalatora, sterownika lub dodatkowego środowiska. UI jest polskie.
-Testy ME nie oznaczają pełnej walidacji Win98/SE; Windows 7 niewspierany.
+Testy ME nie oznaczają pełnej walidacji Win98/SE; Windows XP/Vista/7 niewspierany.
 Druga instancja przywraca istniejące okno. Przeniesienie EXE może ujawnić
 konflikt własnego Autostartu; brak automatycznej migracji lub naprawy wpisów.
 Nie kopiuj bibliotek systemowych/NVIDIA do katalogu programu.

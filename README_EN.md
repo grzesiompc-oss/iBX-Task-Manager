@@ -26,7 +26,7 @@ and benchmarking are unavailable. GPU functionality has not been expanded.
 Long-duration tests, CPU/RAM overhead and resource trends remain unverified.
 Global CPU/resource counters are not per-process measurements; file/image
 size is not private RAM. Full Windows 98/98 SE coverage is not established;
-Windows 7 is unsupported. See [limitations](KNOWN_LIMITATIONS.md).
+Windows Xp/Vista/7 is unsupported. See [limitations](KNOWN_LIMITATIONS.md).
 
 This is the public Release-only source tree, with no private reports or
 private implementation. Its Release preprocessing tokens match the accepted

@@ -1,26 +1,23 @@
-# Ręczna publikacja v0.6.1 Preview
+# Ręczna publikacja / Manual publication — v0.7.0 Preview
 
-Wydanie zatwierdzono funkcjonalnie. Użyj gotowego zaakceptowanego EXE;
-nie kompiluj go ponownie na potrzeby tej publikacji. Niczego nie opublikowano automatycznie.
+STOP do niezależnego audytu ChatGPT i końcowej decyzji. Nic nie jest publikowane
+automatycznie; brak push, tagów lub zmian konta. Nie przyznajemy sobie akceptacji.
 
-1. **Repozytorium:** całą zawartość katalogu
-   `iBX Task Manager v0.6.1 Preview/source/` umieść jako katalog główny
-   repozytorium, z `.gitattributes` i `.gitignore`, bez dodatkowego poziomu source/.
-   SOURCE_SHA256SUMS wymienia komplet (bez własnej sumy).
-2. **GitHub Releases:** z `iBX Task Manager v0.6.1 Preview/` dołącz dokładnie
-   **BINARY.zip**, **SOURCE.zip** i **SHA256SUMS**. To trzy załączniki.
-3. Tag **v0.6.1**, nazwa **iBX Task Manager v0.6.1 Preview**, **Pre-release**.
-   Repozytorium: https://github.com/grzesiompc-oss/iBX-Task-Manager
-4. Zachowaj istniejący tag/Release/archiwa v0.5.0. Opisz zatwierdzony odbiór
-   funkcjonalny oraz zakres obserwacji i ograniczeń z [RELEASE_STATUS.md](RELEASE_STATUS.md).
-   Aktualizacja dokumentacji Stage 9.2 nie zastępuje istniejących archiwów.
+1. Po akceptacji zaktualizować pliki source/ jako katalog główny repozytorium
+   https://github.com/grzesiompc-oss/iBX-Task-Manager, bez poziomu source/.
+   Zachować ukryte .gitignore/.gitattributes. SOURCE_SHA256SUMS wymienia cały
+   payload źródeł z wyjątkiem siebie. Aktualizować wskazane pliki, nie usuwać
+   istniejącego Obraz rzeczywisty.bmp; to screenshot wcześniejszego wydania.
+2. Operator tworzy tag v0.7.0, tytuł iBX Task Manager v0.7.0 Preview, Pre-release.
+   Dołączyć dokładnie BINARY.zip, SOURCE.zip i SHA256SUMS z tego samego zestawu.
+3. Opis gotowy w RELEASE_NOTES_V070_PL_EN.md poza ZIP-ami. Wymienić wyjątki
+   fizycznych prób, brak pełnej walidacji 98/SE i brak pomiarów narzutu v0.7.0.
+4. Zachować wcześniejsze tagi, wydania v0.5.0/v0.6.1 i ich załączniki bez zmian.
+   Nigdy nie przesyłać stage10f-private, audytów, map, testów prywatnych,
+   fizycznych logów, narzędzi pomiarowych lub toolchainu.
 
-Nie kopiuj prywatnego projektu, raportów, audytów, Developer, map/surowych EXE,
-toolchainu lub historii releases. PUBLIC_SHA256SUMS jest pełnym lokalnym
-manifestem zestawu; nie jest czwartym wymaganym załącznikiem. release/ jest
-rozpakowanym odpowiednikiem BINARY.zip. Operator publikuje ręcznie.
-
-English: upload the entire source/ contents as repository root, preserving
-hidden files. Attach BINARY.zip, SOURCE.zip and SHA256SUMS to tag v0.6.1,
-title iBX Task Manager v0.6.1 Preview, marked pre-release. Preserve v0.5.0.
-No account action, git push or automatic publication is performed here.
+English: only after independent acceptance, update the source/ payload at the
+repository root while preserving the existing screenshot. Operator attaches
+the three public files to pre-release tag v0.7.0. No automatic account action.
+Stage 11 Process Recovery & Responsiveness only after publication is closed;
+no implementation or SendMessageTimeout in this work.

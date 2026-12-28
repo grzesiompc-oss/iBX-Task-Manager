@@ -108,12 +108,30 @@ Reserved.; oraz osobny oryginalny zapis Copyright (c) 2025 The Open Watcom
 Contributors. All Rights Reserved. Daty pochodzą ze źródeł runtime, nie z
 bannera kompilatora. Wymagane zastrzeżenia są w pełnej SOWPL w EXE i paczce.
 
-## v0.6.1 Preview
+## Stage 9 / v0.6.0 — historyczna aktualizacja 25.12.2026
 
-Zachowano te same 19 modułów i referencje OMF ze zweryfikowanego Stage 8.1.
-Kontrola ich kodu/danych/symboli/relokacji i listy linkera została wykonana
-podczas zaakceptowanej budowy v0.6.1. Covered Code i oryginalnych licencji
-nie zmieniano. Mechanizm pominięcia zer BSS nie zmienia runtime lub obrazu
-sekcji w pamięci. Przy pakowaniu do publikacji nie wykonywano nowej kompilacji.
-Operator zamknął Stage 9/9.1 funkcjonalnie. Późniejsze obserwacje wydajności
-nie zmieniają pochodzenia runtime. [Status wydania](RELEASE_STATUS.md).
+Oba warianty zachowują dokładnie te same 19 modułów i referencje OMF.
+Kontrola przed/po linkowaniu przeszła; nie zmieniano Covered Code lub licencji.
+Przeniesiono zasób/menu pełnych licencji ze Stage 8.1. Pominięcie zer BSS
+dotyczy układu pliku PE i nie zmienia runtime lub obrazu sekcji.
+Wcześniejszy pozytywny audyt i zatwierdzenie dotyczyły v0.5.0; Stage 9
+pozostaje otwarty do własnego audytu, testów fizycznych i decyzji operatora.
+Aktualny stan: docs/KONTYNUACJA_PL.md. Powyższe historyczne ustalenia
+pochodzenia i ograniczenia dowodu pozostają bez zmian.
+
+## Stage 9.1 / v0.6.1
+
+Hotfix zmienia ID poleceń, komunikaty i status prób; runtime, jego 19 modułów
+i oryginalne licencje pozostają identyczne. Kontrola OMF i listy linkera
+przeszła dla obu wariantów. v0.6.0 testowano fizycznie na ME (raport
+25.12.2026 19:57:44). Operator zatwierdził później odbiór funkcjonalny
+v0.6.1 Developer/Release — 21/21 PASS, polecenie Stage 9.1.git z 26.12.2026.
+Stage 9/9.1 zamknięte funkcjonalnie. Długie próby i CPU/RAM niezweryfikowane.
+Zaakceptowane EXE zachowano bez zmian i rekompilacji. Publicznego v0.5.0
+nie zmieniono. Nowe publiczne źródła/ZIP-y Release przygotowano do ręcznej
+publikacji, bez nowej budowy ZIP-a. Stage 10 nierozpoczęty.
+
+
+## v0.7.0 Preview
+
+The same 19 unmodified runtime modules and original license/source notices are retained. Earlier acceptance statements above are historical; current limits are in RELEASE_STATUS.md.

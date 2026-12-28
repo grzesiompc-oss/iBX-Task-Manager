@@ -1,7 +1,7 @@
 #include "settings.h"
 #include <string.h>
-static const char *names[]={"TrayCPUColor","TrayRAMColor","TrayResourcesColor","TrayEnabledMask","RefreshInterval","MinimizeToTray","CPUStrictMode","StartInTray","TrayRefreshInterval"};
-static const DWORD defaults[]={RGB(240,190,70),RGB(80,160,240),RGB(240,190,70),0,1000,0,0,0,2000};
+static const char *names[]={"TrayCPUColor","TrayRAMColor","TrayResourcesColor","TrayEnabledMask","RefreshInterval","MinimizeToTray","CPUStrictMode","StartInTray","TrayRefreshInterval","TrayBalloons"};
+static const DWORD defaults[]={RGB(240,190,70),RGB(80,160,240),RGB(240,190,70),0,1000,0,0,0,2000,1};
 const char *ibx_settings_name(unsigned i) {return i<IBX_SETTINGS_COUNT?names[i]:"N/D";}
 static int valid(unsigned i,DWORD v)
 {

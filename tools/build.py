@@ -13,9 +13,7 @@ from runtime import verify_runtime, verify_linked_modules
 from pe_layout import omit_bss
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ('clocks', 'core', 'cpuguard', 'graphics', 'hardware', 'launch', 'licensing', 'main', 'measure',
-           'navigation', 'performance', 'presentation', 'scheduler', 'settings',
-           'startup', 'startup_text', 'swap', 'swapconfig', 'tasks', 'tray', 'tray_menu')
+SOURCES = ('clocks', 'core', 'cpuguard', 'graphics', 'hardware', 'launch', 'licensing', 'main', 'measure', 'navigation', 'performance', 'presentation', 'restart', 'scheduler', 'settings', 'startup', 'startup_folders', 'startup_own', 'startup_policy', 'startup_text', 'swap', 'swapconfig', 'tasks', 'tray', 'tray_balloon', 'tray_menu')
 
 def build():
     location = os.environ.get('IBXTM_WATCOM') or os.environ.get('WATCOM')
@@ -71,7 +69,7 @@ def build():
     run([tc/'binl64/wrc', '-q', '-r', '-bt=nt', '-fo=IBXTM.res', 'IBXTM.RC'])
     (build/'app.lnk').write_text(
         "system nt_win\noption nodefaultlibs\noption start='_IBXStart@0'\noption quiet\noption map=IBXTM.map\n"
-        'option stack=65536\noption heapsize=65536\noption version=0.6\n'
+        'option stack=65536\noption heapsize=65536\noption version=0.7\n'
         'name IBXTM.EXE\noption resource=IBXTM.res\n'+
         ''.join('file '+name+'.obj\n' for name in SOURCES)+
         'library comctl32, shell32, comdlg32, advapi32, gdi32, user32, kernel32, clib3r\n', encoding='ascii')
@@ -111,7 +109,7 @@ def build():
     exe.write_bytes(data)
     (ROOT/'dist').mkdir(exist_ok=True)
     (ROOT/'dist/IBXTM.EXE').write_bytes(data)
-    result = {'version':'0.6.1', 'variant':'Release', 'filename':'IBXTM.EXE',
+    result = {'version':'0.7.0', 'variant':'Release', 'filename':'IBXTM.EXE',
               'bytes':len(data), 'sha256':hashlib.sha256(data).hexdigest(),
               'source_encoding':'UTF-8 -> CP1250',
               'source_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()

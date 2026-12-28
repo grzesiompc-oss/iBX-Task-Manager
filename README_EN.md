@@ -1,38 +1,42 @@
-# iBX Task Manager v0.6.1 Preview
+# iBX Task Manager v0.7.0 Preview
 
-Native C / Open Watcom / 32-bit Win32 ANSI, targeting Windows 98/98 SE/ME
-and a Pentium II class CPU. Focus: Windows ME and Intel i440BX. Polish UI.
-Authors: **GrzesioMPC & ChatGPT/Codex**. GrzesioMPC Made Year 2026.
-[Polski](README.md).
+Native Win32 ANSI x86 task and resource manager for Windows 98/SE/ME, focused
+on ME and Intel i440BX. Created on Linux Mint. Authors: GrzesioMPC & ChatGPT/Codex.
+Copyright (c) 2026 GrzesioMPC. [Polski](README.md). GUI text remains Polish.
 
-Release provides application/process lists and protected actions, Ctrl+N,
-CPU/RAM/system-resource/SWAP panels, history, CPUID/cache/PnP inventory,
-read-only startup inventory with explicit own-entry management, three tray
-icons, settings, independent refresh rates, pause/F5 and embedded licenses.
-Manual CPU/TSC measurement and GPU model/vendor queries are available.
-The hotfix separates hardware commands from all four tray refresh commands.
+Applications/processes with verified selection/PID and protected confirmed
+termination; CPU/RAM/system-resource/swap graphs; manual guarded TSC and Windows
+GPU query; independent window/Tray intervals, pause/F5, one instance/settings.
+Startup adds sorting for all four columns, identity-preserving actions/F5,
+verified ordinary ME Run/Run- moves within the same HKCU or HKLM hive, and
+explicit own-name migration from GrzesioMPC_iBXTM to iBXTM without changing
+path, key, state, type or full data. Fresh own entries use /autostart. Three
+optional native balloons need a working icon and supported shell. File menu
+adds forced reboot with default No and a strong unsaved-data warning.
+Pause permits explicitly confirmed manual startup changes without resuming.
 
-Extract BINARY.zip and run IBXTM.EXE. Keep the supplied notices/licenses.
-Accepted file: **100864 bytes**, SHA256 `e2dafb06e253529d54aece84b9ab6e5f72f48316d21063af569fbc60c749c5cb`.
-The operator approved functional acceptance, 21/21 PASS. See
-[the precise scope](RELEASE_STATUS.md). The accepted EXE was not rebuilt.
+Extract BINARY.zip separately; run IBXTM.EXE and retain all supplied notices.
+**124928 bytes / 122 KiB**, SHA256 `7e30ab9431bb4be798730ca5fc0757083ea8beea660b196670ba6a1624cd7ae2`.
+The accepted Stage 10E binary is unchanged. Release has no private diagnostics,
+vendor experiment provider or private probe tools. No installer/new runtime DLL.
 
-TSC display resolution is 1 MHz, not a 1 MHz accuracy claim or a benchmark.
-Cancellation/failure retains the clearly historical last successful result
-for this session; restart returns N/D. GPU data comes from the active adapter
-through Windows API. Unconfirmed data stays N/D; GPU/VRAM clocks, temperature
-and benchmarking are unavailable. GPU functionality has not been expanded.
+Reported form totals: Release 25/25 PASS, Developer 24/25 PASS with its autostart
+balloon untested. These do not cover every subcase: ordinary HKCU startup was
+not physically tested in 10E. Own rename/conflicts passed functionally without
+complete RAW evidence. RegMonitor shows six complete snapshots, zero errors,
+two reversible HKLM REG_SZ cycles with all bytes preserved; no actor/API-order
+attribution. Reboot passed functionally according to the operator, not under
+a hung kernel or shell. Independent final audit/publication are pending.
 
-Comparative tests on real Windows ME / Intel i440BX hardware did not show a clear performance loss; CPU overhead was not quantified. A short start/exit test showed a change in global physical RAM usage of about 0.5 MiB. This is not a measurement of private process memory or a guarantee for other configurations.
-Extended stability and resource-trend validation remain open.
-Global CPU/resource counters are not per-process measurements; file/image
-size is not private RAM. Full Windows 98/98 SE coverage is not established;
-Windows XP/Vista/7 is unsupported. See [limitations](KNOWN_LIMITATIONS.md).
+Windows 98/SE are not fully validated; XP/Vista/7 are unsupported. Folder,
+service/Once/INI startup and foreign startup edits on 98/SE remain read-only.
+No atomicity or safe-disablement guarantee. No zero-overhead/long-term stability
+claim: historical v0.6.1 trials showed no clear performance loss and about
+0.5 MiB global RAM change, not private process RAM or a v0.7.0 measurement.
 
-This is the public Release-only source tree, with no private reports or
-private implementation. Its Release preprocessing tokens match the accepted
-build inputs; no new application compilation was performed for publication.
-[Build instructions](BUILD.md), [MIT](LICENSE), [third-party notices](THIRD_PARTY.md),
-[runtime sources](RUNTIME_PROVENANCE.md), [changelog](CHANGELOG.md).
-Manual release: tag v0.6.1, title iBX Task Manager v0.6.1 Preview, Pre-release.
-See [PUBLISHING.md](PUBLISHING.md). No automatic publication was performed.
+[Limitations](KNOWN_LIMITATIONS.md), [status](RELEASE_STATUS.md),
+[tests](TEST_WINDOWS_ME.md), [build](BUILD.md), [manual publication](PUBLISHING.md).
+Own materials: MIT within licensor rights. Open Watcom components retain their
+full original license, also embedded offline in Help — Licencje.
+[Third-party notices](THIRD_PARTY.md). The existing repository screenshot shows
+an earlier release and is retained unchanged.

@@ -1,31 +1,36 @@
-# Ograniczenia / Known limitations
+# Ograniczenia / Known limitations — v0.7.0 Preview
 
-- Odbiór funkcjonalny v0.6.1 zatwierdzono. Próby porównawcze na ME nie wykazały
-  jednoznacznego spadku wydajności; liczbowy narzut CPU pozostaje nieustalony.
-  Zaobserwowana zmiana globalnego RAM (~0,5 MiB) nie jest prywatną pamięcią
-  procesu. Dalsza walidacja długotrwała i trendów zasobów pozostaje otwarta.
-  File size / SizeOfImage do not establish private RAM.
-  [Zakres obserwacji / Scope](RELEASE_STATUS.md).
-- ME nie ustanawia pełnego pokrycia Win98/SE, języków, DPI i motywów.
-  Windows XP/Vista/7 is unsupported. N/D means missing/untrusted data, not zero.
-- CPUUsage jest globalnym licznikiem Windows, bez korekty spoczynku;
-  SYSTEM/USER/GDI również są globalne. CPU/RAM procesów pozostają N/D.
-- TSC tylko na żądanie, CPUID/SEH/GetTickCount, 4000–10000 ms. Krok 1 MHz
-  nie oznacza takiej dokładności. Ostatni wynik jest historyczny, tylko w sesji.
-  Nie wylicza się FSB/mnożnika ani nie koryguje wyniku do BIOS/modelu.
-- GPU model/vendor z aktywnego adaptera Windows, cache sesji. Nierozpoznane
-  dane to N/D. Bez nowych mechanizmów GPU, zegarów GPU/VRAM, temperatur lub
-  benchmarków. No NVIDIA library execution or direct hardware access.
-- PnP może być historyczne. Cache CPU wymaga rozpoznanych deskryptorów.
-  Brak SPD, aktywnego AGP/IRQ/DMA i modelu płyty z samego ID chipsetu.
-- SWAP opisuje liczniki VMM i limit SYSTEM.INI, nie długość WIN386.SWP.
-  Nieznany kontrakt/licznik daje N/D; odczyty nie są atomowe.
-- Cudzy Autostart tylko do odczytu. Własny wpis Run wymaga kontroli własności,
-  zgody i kopii. Brak automatycznej migracji; rejestr Win9x nie jest transakcją.
-- Proces wymaga aktualnej tożsamości/PID/uchwytu; krytyczne lub niepewne
-  przypadki są odmawiane. Rozmiar obrazu EXE nie jest pamięcią procesu.
-- Uptime jest minimum; nieobserwowane wielokrotne obroty DWORD są nieodtwarzalne.
-- Ring 3, bez sterownika, portów/PCI/MSR/PLL i zmian BIOS lub parametrów GPU.
-  Brak Ethernet/dysku, benchmarku, nowej zakładki lub edycji cudzego Autostartu.
-- Źródła są wydzielonym Release; nowej budowy SOURCE.zip nie wykonywano przy
-  przygotowaniu publikacji. [Zakres dowodu](RELEASE_STATUS.md).
+- Windows 98/SE nie mają pełnej walidacji fizycznej. XP/Vista/7 niewspierane.
+- Zapis zwykłego Autostartu tylko ME 4.90.3000, poprawny niekrytyczny REG_SZ,
+  Run/Run- w tym samym HKCU albo HKLM, świeże odczyty i świadoma zgoda domyślnie NIE.
+  Nie gwarantujemy bezpiecznego wyłączenia dowolnej aplikacji lub atomowości Win9x.
+- Foldery, RunServices, RunOnce, INI i cudze wpisy Win98/SE tylko odczyt.
+  Nie edytuj jednocześnie przez MSConfig. Niepewny stan oznacza STOP.
+- 64 rekordy łącznie, nazwa 255 B, REG_SZ 1024 B z końcowym NUL; pełne dane,
+  bez obcinania do zapisu. Błąd/limit/kolizja/zmiana tożsamości blokują operację.
+- Obie własne nazwy chronione. Nowy iBXTM w HKLM jest chronionym konfliktem
+  lokalizacji dla osobnego menu; bez kopii w HKCU i bez wymuszenia dymka autostartu.
+  Stara nazwa może być zmieniona tylko jawnie na ME, ten sam EXE/ul/klucz/stan/RAW.
+  Bez migracji ścieżki instalacji/wariantu. Stary wpis bez argumentu pozostaje ważny.
+- Dymek tylko przy działającej ikonie i potwierdzonym wsparciu powłoki; brak
+  wsparcia lub błąd daje ciche pominięcie. Czas zależy od powłoki. /autostart
+  plus aktywny zgodny własny wpis to konwencja, nie dowód pochodzenia procesu.
+- Restart wymaga ostrzeżenia i zgody; ryzyko utraty danych. Jedno żądanie API
+  bez obejść/ponawiania. Sukces żądania nie potwierdza zakończenia restartu.
+- N/D nie jest zerem. Prywatny RAM i liczbowy narzut CPU v0.7.0 niezmierzone.
+  Historyczne próby v0.6.1: brak jednoznacznego spadku wydajności, ok. 0,5 MiB
+  zmiany globalnego zajęcia RAM; nie prywatna pamięć procesu ani pomiar v0.7.0.
+- TSC ręcznie i na obsługiwanym CPU, przybliżony zegar TSC, nie moc obliczeniowa.
+  GPU na żądanie bez eksperymentalnych providerów. Per-process CPU/RAM N/D.
+- ANSI/CP1250 i inne języki/DPI wymagają testów. Jeden timer, bez dodatkowych
+  wątków/sterownika, Ring 3, bez VxD/portów/MSR/PLL i zmian sprzętu.
+
+English: Windows 98/SE validation is incomplete; XP/Vista/7 are unsupported.
+Only ordinary verified REG_SZ Run/Run- in the same hive on ME can be moved,
+after protection checks and explicit default-No consent. Other sources remain
+read-only. There is no atomicity or safe-disablement guarantee. Own-name rename
+preserves the key/state/type/full RAW and never migrates an installation path.
+Balloons depend on a working icon and supported shell. Forced reboot risks
+unsaved data; one accepted API request is not proof of completed reboot.
+No v0.7.0 CPU-overhead/private-process-RAM measurement or long-term stability
+claim. Historical v0.6.1 global-RAM observations do not measure v0.7.0.

@@ -1,49 +1,53 @@
-# Status wydania / Release status
+# Status wydania / Release status — v0.7.0 Preview
 
-**v0.6.1 Preview zatwierdzony funkcjonalnie. Stage 9 i Stage 9.1 zamknięte
-funkcjonalnie decyzją operatora: 21/21 PASS, obejmujące oba warianty.**
-Ta paczka zawiera wyłącznie publiczny Release. Przygotowano ją do ręcznej
-publikacji. Nie wykonano automatycznej publikacji ani Stage 10.
+Funkcjonalny odbiór operatora zgłoszony z ograniczeniami poniżej. Stage 10F:
+materiały do niezależnego audytu, bez samodzielnej końcowej akceptacji.
+Nie opublikowano automatycznie. Docelowy tag v0.7.0, pre-release.
 
-| Zatwierdzony Release | Wartość |
-|---|---|
-| Plik | IBXTM.EXE |
-| Rozmiar | 100864 B / 98.5 KiB |
-| SHA256 | `e2dafb06e253529d54aece84b9ab6e5f72f48316d21063af569fbc60c749c5cb` |
-| Nazwa wydania | iBX Task Manager v0.6.1 Preview |
-| Tag | v0.6.1 |
-| GitHub | Pre-release |
+IBXTM.EXE: **124928 B / 122 KiB**.
+SHA256 `7e30ab9431bb4be798730ca5fc0757083ea8beea660b196670ba6a1624cd7ae2`. Zaakceptowany plik Stage 10E zachowany bez zmian.
+Publiczny EXE to jego kopia, nie wynik kontrolnej rekompilacji.
 
-Operator zgłosił fizyczny odbiór funkcjonalny na Windows ME. Agregatu 21/21
-nie zamienia się w dodatkowy, niewskazany szczegółowy protokół każdego testu.
-Nie deklaruje się niezależnego przeliczenia SHA256 EXE na ME na podstawie
-samego raportu. Przygotowany plik sprawdzono lokalnie względem powyższej sumy.
-Prywatne raporty testowe nie są częścią publicznych artefaktów.
+Windows ME / fizyczny Intel i440BX. Operator zgłosił Release 25/25 pozycji
+formularza PASS, Developer 24/25 PASS; autostartowy dymek Developer NIE TESTOWANO.
+To liczniki pozycji formularza, nie pełna walidacja wszystkich podprzypadków.
+Zwykły obcy HKCU Run/Run- nie był fizycznie testowany w 10E: obecny wpis własny
+jest chroniony. Nie przedstawiamy zbiorczego HKLM/HKCU jako pełnego PASS obu uli.
+Własna migracja i konflikty: PASS funkcjonalny według operatora, bez kompletnych
+RAW przed/po. Zdjęcie opisane przez operatora dokumentuje odmowę dla konfliktu
+ścieżki/argumentów, nie zachowanie bajtów migracji; oryginalnego zdjęcia nie
+dostarczono w tym zestawie plików. Prywatne raporty pozostają poza publikacją.
 
-**Zaakceptowanego EXE nie zmieniono ani nie kompilowano ponownie.** Publiczne
-źródła są wydzieleniem ścieżki Release ze zweryfikowanych wejść budowy.
-21 jednostek C porównano po preprocesorze bez generowania kodu; tokeny są
-identyczne. Nowej budowy z publicznego SOURCE.zip nie wykonywano na polecenie
-operatora. Wcześniejszy host/ABI/PE i czysta budowa prywatnych źródeł dotyczą
-tej samej zaakceptowanej wersji; nie przedstawia się ich jako nowego testu ZIP.
+Odtworzono 6 kompletnych pomiarów RegMonitor, 0 błędów. Dwa zwykłe wpisy HKLM,
+REG_SZ 18 B i 50 B, przeszły cykle Run/Run- w obu kierunkach z zachowaniem
+typu i wszystkich bajtów. Dwa zachowane SNP zgadzają się w całości z odtworzeniem
+logu. Snapshoty nie rejestrują sprawcy ani kolejności wywołań API. A jest bazą,
+B nie wykazuje zmiany, C rejestruje pierwszą zmianę; dalsze trzy pomiary obejmują
+przywrócenie i drugi cykl. To nie dwa osobno oznaczone komplety A/B/C.
+Operator potwierdził zebranie REGMON podczas prób Release, a IBXRPT z Developer.
+Potwierdził też użycie obu plików z manifestu Stage 10E; nie deklarujemy
+niezależnego przeliczenia SHA256 na Windows ME.
 
-## Uzupełnienie dokumentacji po testach (Stage 9.2)
+Wymuszony restart Windows ME: PASS funkcjonalny według operatora. Nie dowodzi
+działania przy zawieszonym jądrze lub powłoce. Nie wykonywano kolejnej próby.
+Win98/SE nie otrzymują wniosków z ME. Długotrwała stabilność nadal niepotwierdzona.
 
-W porównawczych próbach na fizycznym Windows ME / Intel i440BX nie wykazano jednoznacznego spadku wydajności; nie wyznaczono liczbowego narzutu CPU. Krótki test uruchamiania i zamykania wykazał zmianę globalnego zajęcia RAM rzędu 0,5 MiB. Nie jest to pomiar prywatnej pamięci procesu ani gwarancja dla innych konfiguracji.
-W krótkiej sesji nie zaobserwowano narastania zajęcia RAM podczas pracy iBX;
-nie wyklucza to wycieków w innych warunkach lub przy dłuższej pracy. Globalny
-RAM zależy także od systemu, cache i narzędzia pomiarowego. Dalsza walidacja
-stabilności, trendów uchwytów i USER/GDI pozostaje otwarta. Nie deklaruje się
-pełnej zgodności Win98/98 SE; Windows XP/Vista/7 pozostają niewspierane.
-Aktualizacja dotyczy dokumentacji repozytorium, nie istniejących archiwów
-wydania, tagu ani EXE. Surowe raporty pozostają prywatne.
+Host obu wariantów: 4672222 zgłoszone asercje istniejącej regresji PASS,
+z powtórzeniami, oraz 283772 asercje dodatkowej bramki własnego wpisu (304
+przypadki na wariant). Łącznie 4955994 zgłoszone asercje. Sanitizery ASan/UBSan,
+PE/importy/ABI/SDK/zasoby/licencje/ID/sort/dymki/restart w makietach PASS.
+Nie jest to fizyczna walidacja Windows. Zaakceptowanego EXE nie przebudowywano.
+Kontrolna budowa publicznego SOURCE.zip odbywa się osobno w izolowanym katalogu;
+końcowy wynik i identyfikacja są w prywatnym raporcie Stage 10F.
 
-English: the operator approved functional acceptance (21/21 PASS for v0.6.1).
-Stage 9/9.1 are functionally closed. Comparative tests on real Windows ME / Intel i440BX hardware did not show a clear performance loss; CPU overhead was not quantified. A short start/exit test showed a change in global physical RAM usage of about 0.5 MiB. This is not a measurement of private process memory or a guarantee for other configurations.
-Extended stability and resource-trend validation remain open. The accepted
-executable was neither changed nor rebuilt by this documentation update.
-Release source preprocessing tokens match the accepted build's Release path;
-this is not a new binary rebuild. Publication is manual, as a pre-release.
+Wbudowana Pomoc mówi ogólnie o historycznych próbach ME: odnoszą się do v0.6.1.
+Nie dopisujemy odbioru do zaakceptowanego EXE. W prywatnym raporcie Developer
+pozostał historyczny stały tekst „Stage 10E: fizycznie NIE TESTOWANO”; aktualny
+status jest w tej dokumentacji. Release nie zawiera generatora tego raportu.
 
-[Publikacja](PUBLISHING.md), [ograniczenia](KNOWN_LIMITATIONS.md),
-[licencje](THIRD_PARTY.md), [źródła runtime](RUNTIME_PROVENANCE.md).
+English: operator functional acceptance is reported with the exceptions below;
+form totals do not validate every subcase. Ordinary HKCU startup and Developer
+autostart balloon were not physically tested in 10E. Own-name migration/conflict
+checks passed functionally without complete RAW before/after evidence. Reboot
+passed functionally, not under a hung kernel/shell. Accepted Stage 10E executable
+is unchanged; independent final audit remains pending and publication is manual.

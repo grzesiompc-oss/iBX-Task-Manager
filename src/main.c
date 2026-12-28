@@ -17,6 +17,7 @@
 #include "tray_menu.h"
 #include "licensing.h"
 #include "commands.h"
+#include "restart.h"
 static HINSTANCE instance;
 static HWND main_window,tabs,views[5],status,primary,secondary,middle,start_buttons[4];
 static HMENU main_menu,main_tray_rate_menu;
@@ -46,7 +47,8 @@ static DWORD interval_ms=1000,tray_interval_ms=2000;
 static IbxScheduler scheduler;
 static IbxSampleUse tray_used;
 static int paused,minimize_tray,refreshing;
-static int sort_column[2],sort_desc[2];
+static int sort_column[3],sort_desc[3];
+static int launch_autostart,notifications_ready;
 static char last_status[220];
 typedef struct { HWND edit; int done,ok; char text[512]; const char *label; } Input;
 static LRESULT CALLBACK input_proc(HWND w,UINT msg,WPARAM a,LPARAM b)
@@ -102,6 +104,7 @@ static void menu_state(void)
     CheckMenuItem(main_menu,PAUSE,MF_BYCOMMAND|(paused?MF_CHECKED:MF_UNCHECKED));
     for(i=0;i<3;++i) CheckMenuItem(main_menu,CPU+i,MF_BYCOMMAND|((tray.enabled&(1u<<i))?MF_CHECKED:MF_UNCHECKED));
     CheckMenuItem(main_menu,STARTTRAY,MF_BYCOMMAND|(settings.value[7]?MF_CHECKED:MF_UNCHECKED));
+    CheckMenuItem(main_menu,BALLOONS,MF_BYCOMMAND|(settings.value[9]?MF_CHECKED:MF_UNCHECKED));
     CheckMenuItem(main_menu,MINTRAY,MF_BYCOMMAND|(minimize_tray?MF_CHECKED:MF_UNCHECKED));
     CheckMenuItem(main_menu,FAST,MF_BYCOMMAND|(interval_ms==500?MF_CHECKED:MF_UNCHECKED));
     CheckMenuItem(main_menu,NORMAL,MF_BYCOMMAND|(interval_ms==1000?MF_CHECKED:MF_UNCHECKED));
@@ -179,12 +182,26 @@ static int CALLBACK compare_rows(LPARAM a,LPARAM b,LPARAM which)
         if(!c) result=lstrcmpiA(tasks.apps[a].title,tasks.apps[b].title);
         else if(c==2) result=lstrcmpiA(tasks.apps[a].class_name,tasks.apps[b].class_name);
         else { x=tasks.apps[a].pid; y=tasks.apps[b].pid; }
-    } else {
+    } else if(which==1) {
         PROCESSENTRY32 *p=&tasks.processes[a].entry,*q=&tasks.processes[b].entry;
         if(!c) result=lstrcmpiA(base_name(p->szExeFile),base_name(q->szExeFile));
         else if(c==1) { x=p->th32ProcessID; y=q->th32ProcessID; }
         else if(c==2) { x=p->cntThreads; y=q->cntThreads; }
         else if(c==3) result=p->pcPriClassBase<q->pcPriClassBase?-1:p->pcPriClassBase>q->pcPriClassBase?1:0;
+    }
+    if(which==2) {
+        const IbxStartupItem *p,*q;
+        if(a<0 || b<0 || (unsigned)a>=autostart.count || (unsigned)b>=autostart.count)return 0;
+        p=&autostart.items[a];q=&autostart.items[b];
+        result=lstrcmpiA(c==0?p->name:c==1?ibx_startup_state(p):c==2?p->command:p->location,
+                        c==0?q->name:c==1?ibx_startup_state(q):c==2?q->command:q->location);
+        if(!result)result=lstrcmpiA(p->location,q->location);
+        if(!result)result=lstrcmpiA(p->name,q->name);
+        if(!result)result=lstrcmpiA(p->command,q->command);
+        if(!result)result=lstrcmpA(p->location,q->location);
+        if(!result)result=lstrcmpA(p->name,q->name);
+        if(!result)result=lstrcmpA(p->command,q->command);
+        if(!result)result=a<b?-1:a>b?1:0;
     }
     if(!result) result=x<y?-1:x>y?1:0;
     return sort_desc[which]?-result:result;
@@ -262,7 +279,12 @@ static void update_status(void)
     uptime_text(clock);
     wsprintfA(text,"%s | %lu ms | CPU %s | Windows min. %s | A:%u%s P:%u%s",paused?"Pauza (F5)":"Gotowy",interval_ms,cpu,clock,tasks.app_count,tasks.app_truncated?"+":"",tasks.process_count,tasks.process_truncated?"+":"");
     if(tab_index==1 && !tasks.process_ok) wsprintfA(text,"Procesy N/D — błąd %lu | F5: ponów | %lu ms",tasks.process_error,interval_ms);
-    if(tab_index==2)wsprintfA(text,"Autostart: %u wpisów; pominięte %u; błędy %u (kod %lu). Tylko odczyt. F5: odśwież.",autostart.count,autostart.omitted,autostart.errors,autostart.error);
+    if(tab_index==2) {
+        int index=selected_index(views[2]);const char *reason=NULL;
+        if(index>=0 && (unsigned)index<autostart.count)reason=ibx_startup_reason(&autostart,(unsigned)index,autostart.items[index].disabled);
+        if(reason)ibx_copy(text,reason,sizeof(text));
+        else wsprintfA(text,"Autostart: %u wpisów; pominięte %u; błędy %u (kod %lu). %s F5: odśwież.",autostart.count,autostart.omitted,autostart.errors,autostart.error,index<0?"Zaznacz wpis.":"Dostępna potwierdzana zmiana.");
+    }
     if(lstrcmpA(text,last_status)) { SetWindowTextA(status,text);ibx_copy(last_status,text,sizeof(last_status)); }
 }
 static void refresh_run(unsigned force)
@@ -316,16 +338,42 @@ static void layout(void)
     MoveWindow(hardware_buttons[0],8,height-64,210,26,TRUE);MoveWindow(hardware_buttons[1],226,height-64,230,26,TRUE);
     MoveWindow(status,8,height-28,width-16,22,TRUE);
 }
+static void startup_buttons_state(void)
+{
+    int index=selected_index(views[2]),valid=index>=0 && (unsigned)index<autostart.count;
+    EnableWindow(start_buttons[0],valid && ibx_startup_reason(&autostart,(unsigned)index,1)==NULL);
+    EnableWindow(start_buttons[1],valid && ibx_startup_reason(&autostart,(unsigned)index,0)==NULL);
+    EnableWindow(start_buttons[2],valid);
+}
+static void render_startup_rows(int selected)
+{
+    unsigned order[IBX_STARTUP_MAX],i,j,k;LVITEMA it;
+    count_rows(views[2],autostart.count);
+    for(i=0;i<autostart.count;++i)order[i]=i;
+    for(i=1;i<autostart.count;++i) {k=order[i];j=i;while(j && compare_rows(order[j-1],k,2)>0) {order[j]=order[j-1];--j;}order[j]=k;}
+    for(i=0;i<autostart.count;++i) {
+        k=order[i];memset(&it,0,sizeof(it));it.mask=LVIF_PARAM;it.iItem=(int)i;it.lParam=k;
+        SendMessageA(views[2],LVM_SETITEMA,0,(LPARAM)&it);
+        cell(views[2],i,0,autostart.items[k].name);cell(views[2],i,1,ibx_startup_state(&autostart.items[k]));
+        cell(views[2],i,2,autostart.items[k].command);cell(views[2],i,3,autostart.items[k].location);
+        ListView_SetItemState(views[2],i,(int)k==selected?LVIS_SELECTED|LVIS_FOCUSED:0,LVIS_SELECTED|LVIS_FOCUSED);
+    }
+    startup_buttons_state();update_status();
+}
 static void render_startup(void)
 {
-    unsigned i;ibx_startup_scan(&autostart);count_rows(views[2],autostart.count);
-    for(i=0;i<autostart.count;++i) {
-        cell(views[2],i,0,autostart.items[i].name);cell(views[2],i,1,ibx_startup_state(&autostart.items[i]));
-        cell(views[2],i,2,autostart.items[i].command);cell(views[2],i,3,autostart.items[i].location);
+    IbxStartupItem previous;int selected=selected_index(views[2]),found=-1;unsigned i,matches=0;
+    int saved=selected>=0 && (unsigned)selected<autostart.count && autostart.items && autostart.items[selected].valid &&
+        autostart.items[selected].source>=IBX_START_HKLM_RUN && autostart.items[selected].source<=IBX_START_HKCU_DISABLED;
+    if(saved)previous=autostart.items[selected];
+    ibx_startup_scan(&autostart);
+    if(saved && !autostart.errors && !autostart.omitted)for(i=0;i<autostart.count;++i) {
+        IbxStartupItem *now=&autostart.items[i];
+        if(now->source==previous.source && now->disabled==previous.disabled && now->type==previous.type && now->bytes==previous.bytes &&
+           now->valid && !now->collision && !strcmp(now->name,previous.name) && !strcmp(now->location,previous.location) &&
+           now->bytes<=sizeof(now->command) && !memcmp(now->command,previous.command,now->bytes)) {found=(int)i;++matches;}
     }
-    /* Nie przenosimy zaznaczenia na inny rekord po recznym skanie. */
-    ListView_SetItemState(views[2],-1,0,LVIS_SELECTED|LVIS_FOCUSED);
-    EnableWindow(start_buttons[0],FALSE);EnableWindow(start_buttons[1],FALSE);update_status();
+    render_startup_rows(matches==1?found:-1);
 }
 static void select_tab(void)
 {
@@ -367,6 +415,7 @@ static void make_menu(void)
     HMENU file=CreatePopupMenu(),icons=CreatePopupMenu(),help=CreatePopupMenu(); main_menu=CreateMenu();
     AppendMenuA(file,MF_STRING,NEW,"Nowe zadanie...\tCtrl+N");
     AppendMenuA(file,MF_STRING,WINDOW_INFO,"Właściciel zaznaczonego okna...");
+    AppendMenuA(file,MF_STRING,FORCE_RESTART,"Wymuś restart...");
     AppendMenuA(file,MF_SEPARATOR,0,NULL);AppendMenuA(file,MF_STRING,EXIT,"Zakończ");
     AppendMenuA(icons,MF_STRING,CPU,"CPU – obciążenie systemowe");
     AppendMenuA(icons,MF_STRING,STRICT_CPU,"CPU: tryb ścisły N/D"); AppendMenuA(icons,MF_STRING,RAM,"RAM"); AppendMenuA(icons,MF_STRING,RES,"Zasoby systemowe");
@@ -375,6 +424,7 @@ static void make_menu(void)
     AppendMenuA(icons,MF_STRING,STARTTRAY,"Uruchamiaj w zasobniku");
     AppendMenuA(icons,MF_SEPARATOR,0,NULL); AppendMenuA(icons,MF_STRING,MINTRAY,"Minimalizuj do zasobnika"); AppendMenuA(icons,MF_SEPARATOR,0,NULL);
     AppendMenuA(icons,MF_STRING,COLORCPU,"Kolor CPU..."); AppendMenuA(icons,MF_STRING,COLORRAM,"Kolor RAM..."); AppendMenuA(icons,MF_STRING,COLOR_RESOURCE,"Kolor zasobów...");
+    AppendMenuA(icons,MF_STRING,BALLOONS,"Dymki zasobnika");
     AppendMenuA(icons,MF_STRING,OWNSTART,"Autostart iBX w Windows...");
     AppendMenuA(help,MF_STRING,ABOUT,"O programie...");AppendMenuA(help,MF_STRING,USAGE_INFO,"Obsługa i ograniczenia...");
     AppendMenuA(help,MF_STRING,LICENSES,"Licencje...");
@@ -429,10 +479,38 @@ static void startup_information(unsigned index)
        granicach: 256+1024+340 + etykiety/powod < 2300 B. */
     lstrcpyA(text,"Nazwa: ");lstrcatA(text,i->name);lstrcatA(text,"\r\nStan: ");lstrcatA(text,ibx_startup_state(i));
     lstrcatA(text,"\r\nPolecenie: ");lstrcatA(text,i->command);lstrcatA(text,"\r\nLokalizacja: ");lstrcatA(text,i->location);
-    lstrcatA(text,"\r\n\r\nPowód odmowy zapisu: ");
-    lstrcatA(text,i->protected_item?"chronione źródło RunServices/Once lub WIN.INI":"niezweryfikowana zgodność zapisu / charakter wpisu");
-    lstrcatA(text,".\r\n\r\nBrak pełnego potwierdzenia odwracalnego zapisu MSConfig Win98/ME. iBX nie uruchamia polecenia. Własny wpis iBX: menu Zasobnik — Autostart iBX w Windows.");
+    lstrcatA(text,"\r\n\r\nDopuszczenie: ");
+    {const char *reason=ibx_startup_reason(&autostart,index,i->disabled);lstrcatA(text,reason?reason:"Poprawny format Run/Run- na ME; bezpieczeństwo aplikacji oceniasz sam przed zgodą");}
+    lstrcatA(text,".\r\n\r\niBX nie uruchamia polecenia i nie zmienia bieżącego procesu. Niepotwierdzone źródła i systemy pozostają tylko do odczytu. Własny wpis iBX: menu Zasobnik — Autostart iBX w Windows.");
     show_read_text("Informacje o autostarcie",text);
+}
+static void startup_change(unsigned index,int enable)
+{
+    IbxStartupAction *a;char *prompt;char result[760];int answer;
+    a=ibx_startup_prepare(&autostart,index,enable);
+    if(!a) {
+        wsprintfA(result,"Odmowa zmiany. Etap: %s. Kod API %lu (0 = odmowa logiczna). Odśwież i sprawdź wpis.",autostart.move_phase,autostart.move_error);
+        MessageBoxA(main_window,result,"Autostart",MB_OK|MB_ICONEXCLAMATION);return;
+    }
+    prompt=(char*)LocalAlloc(LMEM_FIXED|LMEM_ZEROINIT,3072);
+    if(!prompt) {ibx_startup_action_free(a);MessageBoxA(main_window,"Brak pamięci na pełne potwierdzenie. Nie wykonano zmiany.","Autostart",MB_OK|MB_ICONEXCLAMATION);return;}
+    /* Complete bounded fields + labels < 3072 B; never wsprintfA a long command. */
+    lstrcpyA(prompt,enable?"Włączyć wpis autostartu?\r\n\r\nNazwa: ":"Wyłączyć wpis autostartu?\r\n\r\nNazwa: ");
+    lstrcatA(prompt,a->item.name);lstrcatA(prompt,"\r\nPełne polecenie i argumenty: ");lstrcatA(prompt,a->item.command);
+    lstrcatA(prompt,"\r\nŹródło: ");lstrcatA(prompt,a->item.location);lstrcatA(prompt,a->item.source<=IBX_START_HKLM_DISABLED?"\r\nCel: HKLM\\":"\r\nCel: HKCU\\");
+    lstrcatA(prompt,enable?IBX_STARTUP_RUN:IBX_STARTUP_DISABLED);
+    lstrcatA(prompt,"\r\n\r\nZmiana dotyczy przyszłego logowania/startu Windows. Bieżący proces pozostaje bez zmian. Nie jest wymagany restart.\r\niBX nie potwierdza bezpieczeństwa wyłączenia tej aplikacji w każdej konfiguracji. Nie zmieniaj tego wpisu równolegle w MSConfig lub innym programie. Kontynuować?");
+    answer=MessageBoxA(main_window,prompt,"Potwierdzenie zmiany autostartu",MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2);
+    LocalFree((HLOCAL)prompt);
+    if(answer!=IDYES) {autostart.move_phase="Anulowano — bez zapisu";ibx_startup_action_free(a);return;}
+    ibx_startup_move(&autostart,a);ibx_startup_action_free(a);render_startup();
+    if(autostart.move_result==IBX_MOVE_OK)MessageBoxA(main_window,"Przeniesienie potwierdzone odczytem. Zmiana dotyczy przyszłego logowania/startu; bieżący proces nie został zmieniony.","Autostart",MB_OK|MB_ICONINFORMATION);
+    else {
+        wsprintfA(result,"%s\r\nEtap: %s\r\nAPI: %lu; zamknięcie: %lu\r\nWycofanie: %s; API: %lu\r\nW razie niepewnego stanu sprawdź oba klucze. Nie powtarzaj zmiany w ciemno.",
+            ibx_startup_move_result(autostart.move_result),autostart.move_phase,autostart.move_error,autostart.move_close_error,
+            autostart.rollback_phase?autostart.rollback_phase:"nie wykonywano / nie było bezpieczne",autostart.rollback_error);
+        MessageBoxA(main_window,result,"Autostart — operacja niepotwierdzona",MB_OK|MB_ICONEXCLAMATION);
+    }
 }
 static void action(UINT command)
 {
@@ -503,11 +581,31 @@ static void action(UINT command)
         else {last_go.ok=0;last_go.phase="Nie zaznaczono wiersza GUI";MessageBoxA(main_window,last_go.phase,"Przejdź do procesu",MB_OK|MB_ICONEXCLAMATION);}
         SetFocus(views[1]);return;
     }
+    if(command==FORCE_RESTART) {ibx_restart_request(main_window);return;}
+    if(command==BALLOONS) {save_setting(9,!settings.value[9]);tray.balloons=(int)settings.value[9];menu_state();return;}
     if(command==STARTTRAY) {save_setting(7,!settings.value[7]);menu_state();return;}
     if(command==OWNSTART) {
+        IbxStartupAction *migration;char *prompt;
         ibx_startup_own_read(&autostart);
-        if(autostart.own_state<0 || autostart.own_state==2) {MessageBoxA(main_window,"Wpis własny jest nieczytelny lub wskazuje inną lokalizację EXE. Nie zostanie nadpisany. Sprawdź go w MSConfig; iBX nie naprawia go automatycznie.","Autostart iBX — konflikt",MB_OK|MB_ICONEXCLAMATION);return;}
-        wsprintfA(text,"Własny wpis HKCU Run: %s.\r\n%s\r\nPowód: %s.\r\n\r\n%s własny wpis HKCU Run?\r\nFolder Autostart i inne źródła są odrębne. Nie dodawaj drugiego wpisu, jeśli iBX już startuje z Windows. Nie jest to automatyczna naprawa.",autostart.own_state?"obecny":"brak",autostart.own_command,ibx_startup_own_reason(autostart.own_reason),autostart.own_state?"Wyłączyć":"Dodać");
+        if(autostart.own_state==3) {
+            migration=ibx_startup_own_prepare(&autostart);
+            if(!migration) {MessageBoxA(main_window,"Starsza nazwa jest czytelna, ale bezpieczna migracja nie została potwierdzona. Pozostawiono dane bez zmian. Migracja wymaga ME i jednoznacznego wpisu bieżącego EXE.","Autostart — bez migracji",MB_OK|MB_ICONEXCLAMATION);return;}
+            prompt=(char*)LocalAlloc(LMEM_FIXED|LMEM_ZEROINIT,2048);
+            if(!prompt) {ibx_startup_action_free(migration);return;}
+            lstrcpyA(prompt,"Zmienić wyłącznie nazwę własnego wpisu?\r\n\r\nŹródło: ");lstrcatA(prompt,migration->item.location);
+            lstrcatA(prompt,"\r\nStara nazwa: ");lstrcatA(prompt,migration->item.name);lstrcatA(prompt,"\r\nNowa nazwa: iBXTM\r\nPełne dane: ");lstrcatA(prompt,migration->item.command);
+            lstrcatA(prompt,migration->item.disabled?"\r\nStan WYŁĄCZONY pozostaje wyłączony.":"\r\nStan WŁĄCZONY pozostaje włączony.");
+            lstrcatA(prompt,"\r\nTen sam ul i klucz, pełne dane bez zmian. Nie dodaję argumentu ani nie zmieniam ścieżki instalacji. W razie niepewnego wyniku STOP, sprawdź oba wpisy. Nie edytuj równolegle w MSConfig. Kontynuować?");
+            index=MessageBoxA(main_window,prompt,"Migracja nazwy autostartu",MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2);LocalFree((HLOCAL)prompt);
+            if(index==IDYES) {
+                ibx_startup_move(&autostart,migration);
+                MessageBoxA(main_window,ibx_startup_move_result(autostart.move_result),"Migracja nazwy — wynik",MB_OK|(autostart.move_result==IBX_MOVE_OK?MB_ICONINFORMATION:MB_ICONEXCLAMATION));
+                ibx_startup_own_read(&autostart);if(tab_index==2)render_startup();
+            }
+            ibx_startup_action_free(migration);return;
+        }
+        if(autostart.own_state<0 || autostart.own_state==2) {wsprintfA(text,"Powód: %s.\r\n\r\nNie nadpisano ani nie zdublowano wpisu. Sprawdź obie nazwy w Run i Run- w MSConfig.",ibx_startup_own_reason(autostart.own_reason));MessageBoxA(main_window,text,"Autostart iBX — konflikt",MB_OK|MB_ICONEXCLAMATION);return;}
+        wsprintfA(text,"Własny wpis HKCU Run/iBXTM: %s.\r\n%s\r\n\r\n%s własny wpis? Nowe dodanie użyje argumentu /autostart. Nie dodawaj duplikatu, jeśli iBX już startuje przez inne źródło.",autostart.own_state?"obecny":"brak",autostart.own_state?autostart.own_existing:autostart.own_command,autostart.own_state?"Wyłączyć":"Dodać");
         if(MessageBoxA(main_window,text,"Autostart iBX",MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2)==IDYES) {
             if(!ibx_startup_own_set(&autostart,!autostart.own_state)) {wsprintfA(text,"Operacja niepotwierdzona. Etap: %s; kod API %lu (0 = odmowa logiczna).",autostart.last_phase,autostart.op_error);MessageBoxA(main_window,text,"Autostart iBX",MB_OK|MB_ICONEXCLAMATION);}
             if(tab_index==2)render_startup();
@@ -516,7 +614,9 @@ static void action(UINT command)
     if(command==START_REFRESH) {if(tab_index==2)render_startup();return;}
     if(command==START_ENABLE || command==START_DISABLE || command==START_INFO) {
         if(tab_index!=2 || (index=selected_index(views[2]))<0 || (unsigned)index>=autostart.count) {MessageBoxA(main_window,"Zaznacz wpis w zakładce Autostart.","Autostart",MB_OK);return;}
-        startup_information((unsigned)index);return;
+        if(command==START_INFO)startup_information((unsigned)index);
+        else startup_change((unsigned)index,command==START_ENABLE);
+        return;
     }
     if(command==MINTRAY) { minimize_tray=!minimize_tray;save_setting(5,minimize_tray); menu_state(); return; }
     if(command>=COLORCPU && command<=COLOR_RESOURCE) {
@@ -621,6 +721,7 @@ static LRESULT CALLBACK main_proc(HWND w,UINT msg,WPARAM a,LPARAM b)
         SendMessageA(status,WM_SETFONT,(WPARAM)ui_font,TRUE); SendMessageA(primary,WM_SETFONT,(WPARAM)ui_font,TRUE); SendMessageA(secondary,WM_SETFONT,(WPARAM)ui_font,TRUE);
         ibx_measure_init(&measure);ibx_tray_init(&tray,w);ibx_settings_load(&settings);ibx_swapconfig_read(&swap_config);ibx_startup_own_read(&autostart);
         for(i=0;i<3;++i)tray.colors[i]=settings.value[i];tray.enabled=settings.value[3];interval_ms=settings.value[4];tray_interval_ms=settings.value[8];
+        tray.balloons=(int)settings.value[9];
         minimize_tray=(int)settings.value[5];tray.cpu_strict=(int)settings.value[6];select_tab(); return 0;
     case WM_PAINT:
         dc=BeginPaint(w,&ps);GetClientRect(w,&r);r.bottom=34;
@@ -633,7 +734,9 @@ static LRESULT CALLBACK main_proc(HWND w,UINT msg,WPARAM a,LPARAM b)
         SelectObject(dc,old_font);EndPaint(w,&ps);return 0;
     case WM_GETMINMAXINFO: ((MINMAXINFO*)b)->ptMinTrackSize.x=780; ((MINMAXINFO*)b)->ptMinTrackSize.y=550; return 0;
     case WM_SIZE:
-        if(a==SIZE_MINIMIZED && minimize_tray && ibx_tray_present(&tray)) ShowWindow(w,SW_HIDE);
+        if(a==SIZE_MINIMIZED && minimize_tray && ibx_tray_present(&tray) && IsWindowVisible(w)) {
+            ShowWindow(w,SW_HIDE);if(!IsWindowVisible(w) && notifications_ready)ibx_tray_balloon(&tray,2);
+        }
         if(a!=SIZE_MINIMIZED) layout();
         schedule(); return 0;
     case WM_POWERBROADCAST:
@@ -643,13 +746,15 @@ static LRESULT CALLBACK main_proc(HWND w,UINT msg,WPARAM a,LPARAM b)
     case WM_NOTIFY:
         note=(NMHDR*)b;
         if(note->hwndFrom==tabs && note->code==TCN_SELCHANGE) { select_tab(); return 0; }
-        if(tab_index<2 && note->hwndFrom==views[tab_index]) {
+        if(tab_index==2 && note->hwndFrom==views[2] && note->code==LVN_ITEMCHANGED) {startup_buttons_state();update_status();return 0;}
+        if(tab_index<3 && note->hwndFrom==views[tab_index]) {
             if(note->code==LVN_COLUMNCLICK) {
                 i=(unsigned)((NMLISTVIEW*)b)->iSubItem;
+                if(i>=(tab_index==0?3U:tab_index==1?6U:4U))return 0;
                 if(sort_column[tab_index]==(int)i) sort_desc[tab_index]=!sort_desc[tab_index];
                 else { sort_column[tab_index]=(int)i; sort_desc[tab_index]=0; }
                 ListView_SortItems(views[tab_index],compare_rows,tab_index);
-            } else if(note->code==NM_DBLCLK) action(tab_index?SECONDARY:PRIMARY);
+            } else if(note->code==NM_DBLCLK && tab_index<2) action(tab_index?SECONDARY:PRIMARY);
         }
         return 0;
     case IBX_TRAY_MESSAGE:
@@ -669,7 +774,7 @@ void WINAPI IBXStart(void)
     if(!GetVersionExA(&os) || os.dwPlatformId!=VER_PLATFORM_WIN32_WINDOWS || os.dwMajorVersion!=4 || os.dwMinorVersion<10) {
         MessageBoxA(NULL,"Wymagany Windows 98, 98 SE lub ME.","iBX Task Manager",MB_OK|MB_ICONEXCLAMATION); ExitProcess(3);
     }
-ibx_header_read(&os,header_text,sizeof(header_text));
+ibx_header_read(&os,header_text,sizeof(header_text));ibx_startup_platform(&autostart,&os);
     result=ibx_instance_begin(&instance_mutex,&restore_message);
     if(result<0) {MessageBoxA(NULL,"Nie utworzono blokady pojedynczej instancji.","iBX",MB_OK|MB_ICONEXCLAMATION);ExitProcess(5);}
     if(!result)ExitProcess(0);
@@ -684,8 +789,10 @@ ibx_header_read(&os,header_text,sizeof(header_text));
     memset(keys,0,sizeof(keys)); keys[0].fVirt=FVIRTKEY; keys[0].key=VK_F5; keys[0].cmd=REFRESH;
     keys[1].fVirt=FVIRTKEY|FCONTROL; keys[1].key='N'; keys[1].cmd=NEW; accelerator=CreateAcceleratorTableA(keys,2);
     SendMessageA(main_window,WM_SETICON,ICON_SMALL,(LPARAM)LoadImageA(instance,MAKEINTRESOURCEA(1),IMAGE_ICON,16,16,LR_SHARED));
+    launch_autostart=ibx_launch_autostart_flag(GetCommandLineA());
     tray_update_cached();start_hidden=settings.value[7] && ibx_tray_present(&tray);
     ShowWindow(main_window,start_hidden?SW_HIDE:SW_SHOW);UpdateWindow(main_window);schedule();refresh();
+    ibx_tray_balloon(&tray,ibx_startup_is_autostart(&autostart,launch_autostart)?1:0);notifications_ready=1;
     if(settings.load_error && settings.load_error!=ERROR_FILE_NOT_FOUND)MessageBoxA(main_window,"Nie odczytano części ustawień. Dla brakujących lub uszkodzonych wartości użyto ustawień domyślnych.","Ustawienia",MB_OK|MB_ICONEXCLAMATION);
     while((result=GetMessageA(&msg,NULL,0,0))>0) {
         if(!accelerator || !TranslateAcceleratorA(main_window,accelerator,&msg)) {

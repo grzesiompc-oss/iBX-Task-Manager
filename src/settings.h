@@ -2,7 +2,7 @@
 #define IBX_SETTINGS_H
 #include <windows.h>
 #include "config.h"
-#define IBX_SETTINGS_COUNT 9
+#define IBX_SETTINGS_COUNT 10
 #define IBX_SETTINGS_KEY "Software\\GrzesioMPC\\iBX Task Manager"
 typedef struct {
     DWORD value[IBX_SETTINGS_COUNT];

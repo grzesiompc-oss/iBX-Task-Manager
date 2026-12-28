@@ -4,6 +4,7 @@
 /* One identity per logical action; menu/control/accelerator aliases share it. */
 #define NEW 100
 #define EXIT 101
+#define FORCE_RESTART 102
 #define FAST 110
 #define NORMAL 111
 #define SLOW 112
@@ -18,6 +19,7 @@
 #define COLORCPU 124
 #define COLORRAM 125
 #define COLOR_RESOURCE 126
+#define BALLOONS 127
 #define ABOUT 130
 #define PRIMARY 140
 #define SECONDARY 141

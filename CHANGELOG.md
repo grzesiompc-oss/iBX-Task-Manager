@@ -1,3 +1,16 @@
+# v0.7.0 Preview
+
+Verified ordinary ME HKCU/HKLM Run/Run- management, four-column sorting and
+correct record identity, conservative own-name migration to iBXTM, native
+optional Tray balloons, explicit /autostart convention and guarded forced
+reboot command with warning/default No. Full existing host regression and
+additional own-entry classification gate. Read-only sources and all protections
+retained; no additional timer/thread. Functional operator results have explicit
+exceptions; see TEST_WINDOWS_ME.md. Public Release only. Manual publication pending.
+
+Zmiany i ograniczenia szczegółowo opisano w README.md i KNOWN_LIMITATIONS.md.
+Poniżej zachowana historia opublikowanego v0.6.1; jej statusy dotyczą dawnych wersji.
+
 # Historia zmian / Changelog
 
 ## v0.6.1 Preview
@@ -8,10 +21,7 @@
   obu menu, z pauzą, widocznością, zakładkami, ustawieniami i aktywnym TSC.
 - Wspólny komunikat pauzy CPU/GPU i poprawny opis kroku prezentacji 1 MHz.
 - Funkcjonalny odbiór operatora: 21/21 PASS; Stage 9/9.1 zamknięte funkcjonalnie.
-  EXE publikowany bez rekompilacji.
-- Uzupełnienie dokumentacji (Stage 9.2): próby porównawcze wydajności i krótki
-  test globalnego RAM na ME; wnioski w [RELEASE_STATUS.md](RELEASE_STATUS.md).
-  Bez zmian EXE, tagu lub archiwów wydania.
+  Długie próby i CPU/RAM nadal niezweryfikowane. EXE publikowany bez rekompilacji.
 
 ## v0.6.0 — baza rozwoju, zastąpiona hotfixem przed publikacją Preview
 
@@ -29,6 +39,5 @@
 
 English: v0.6.1 fixes hardware/tray command collisions, unifies paused CPU/GPU
 messages and corrects the 1 MHz description. v0.6.0 introduced manual TSC/GPU,
-last-result retention and PE/UI optimizations. Functional approval does not itself
-establish measured per-process CPU/RAM overhead or long-duration compatibility.
-Stage 9.2 adds documentation of subsequent limited physical observations.
+last-result retention and PE/UI optimizations. Functional approval does not
+establish measured CPU/RAM overhead or long-duration compatibility.

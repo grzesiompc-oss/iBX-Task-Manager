@@ -72,22 +72,20 @@ and flags above retain the established Release ABI, startup, icon and safety
 checks. COFF/resource directory timestamps are normalized after linking.
 Manual TSC and the Windows GPU identity query are Release features. The private report generator and NVCPL implementation are absent.
 
-## To wydanie
 
-Publiczny build ma 21 jednostek C i zachowany mechanizm ręcznego TSC/GPU.
-Po linkowaniu tools/pe_layout.py pomija zweryfikowany zerowy ogon BSS,
-zachowując RVA/VirtualSize/kod/dane/zasoby i identyczny obraz sekcji. Nie jest
-to kompresja lub stub. GUI i pełne licencje pozostają w EXE.
+## To wydanie / This version
 
-Zaakceptowany EXE jest wskazany w RELEASE_STATUS.md. Przy przygotowaniu
-publikacji nie wykonywano rekompilacji lub linkowania. Publiczne źródła
-porównano z wejściami zaakceptowanej budowy na poziomie tokenów preprocesora
-ścieżki Release. Nie deklaruje się nowej powtarzalnej budowy z SOURCE.zip.
-Inny samodzielny rebuild nie dziedziczy odbioru zaakceptowanego artefaktu.
-Toolchain, symbole i prywatne raporty nie są dołączone.
+26 jednostek C, wyłącznie Release. Pochodzenie runtime i pełne licencje
+bez zmian. PE pomija tylko zweryfikowany zerowy ogon BSS, bez pakera/stuba;
+RVA/obraz sekcji zachowane. Pamięć BSS nie mierzy RAM procesu.
+Załączony EXE jest niezmienionym zaakceptowanym plikiem Stage 10E. Kontrolna
+kompilacja rozpakowanego SOURCE.zip jest wykonywana osobno, bez podmiany EXE.
+Ścieżki Release porównuje się token po tokenie po preprocesorze; w publicznych
+źródłach brak reportera, NVCPL i gałęzi Developer. Samodzielny rebuild nie
+dziedziczy odbioru fizycznego dostarczonego binarium. Testy hosta i prywatne
+dowody nie są częścią tej publicznej dystrybucji źródeł.
 
-The supplied binary is the accepted executable, preserved unchanged. Source
-preprocessing equivalence is checked; this publication preparation did not
-compile/link a new application or claim a new clean ZIP rebuild. A separate
-rebuild does not inherit acceptance of the supplied file. For subsequent physical performance
-and global-RAM observations and their limits, see [RELEASE_STATUS.md](RELEASE_STATUS.md).
+The extracted public source package is built in a separate temporary directory
+as a validation step. Its output never replaces the accepted supplied EXE.
+Build only with the external verified Open Watcom installation. A rebuilt
+artifact does not inherit physical acceptance. No private workspace fallback.

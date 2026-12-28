@@ -4,6 +4,12 @@ Native Win32 ANSI x86 task and resource manager for Windows 98/SE/ME, focused
 on ME and Intel i440BX. Created on Linux Mint. Authors: GrzesioMPC & ChatGPT/Codex.
 Copyright (c) 2026 GrzesioMPC. [Polski](README.md). GUI text remains Polish.
 
+## Screenshot
+
+![iBX Task Manager](Obraz%20rzeczywisty.bmp)
+
+*Screenshot from an earlier release.*
+
 Applications/processes with verified selection/PID and protected confirmed
 termination; CPU/RAM/system-resource/swap graphs; manual guarded TSC and Windows
 GPU query; independent window/Tray intervals, pause/F5, one instance/settings.
@@ -38,5 +44,4 @@ claim: historical v0.6.1 trials showed no clear performance loss and about
 [tests](TEST_WINDOWS_ME.md), [build](BUILD.md), [manual publication](PUBLISHING.md).
 Own materials: MIT within licensor rights. Open Watcom components retain their
 full original license, also embedded offline in Help — Licencje.
-[Third-party notices](THIRD_PARTY.md). The existing repository screenshot shows
-an earlier release and is retained unchanged.
+[Third-party notices](THIRD_PARTY.md).

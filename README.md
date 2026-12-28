@@ -4,6 +4,11 @@ Natywny Task Manager dla Windows 98/SE/ME, ze szczególnym uwzględnieniem ME
 i Intel i440BX. Powstał na Linux Mint. Autorzy: GrzesioMPC & ChatGPT/Codex.
 GrzesioMPC Made Year 2026. [English](README_EN.md).
 
+## Zrzut ekranu / Screenshot
+
+![iBX Task Manager](Obraz%20rzeczywisty.bmp)
+
+*Zrzut z wcześniejszego wydania / Screenshot from an earlier release.*
 
 - Aplikacje i Procesy: poprawny wybór/PID, przełączanie, Informacje, ochrona i potwierdzenie zakończenia.
 - Wykresy CPU/RAM/SYSTEM-USER-GDI/SWAP, cztery panele, źródła i N/D.
@@ -39,5 +44,3 @@ Pomiary CPU/RAM dotyczą v0.6.1: brak jednoznacznego spadku wydajności,
 ok. 0,5 MiB zmiany globalnego zajęcia RAM, nie prywatny RAM procesu lub v0.7.0.
 Brak deklaracji zerowego narzutu, pełnej zgodności Win98/SE lub długiej stabilności.
 
-[Zachowany wcześniejszy screenshot](https://github.com/grzesiompc-oss/iBX-Task-Manager/blob/main/Obraz%20rzeczywisty.bmp)
-przedstawia wcześniejsze wydanie; nie zastępuje testu tej wersji.
